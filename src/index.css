@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* optional: add your own base styles below */
+
+.color{
+    background-color: #5126BF;
+}
+.text{
+    color: #5126BF;
+}
+
+.primary{
+    background-color:#EFE9FF;
+}
