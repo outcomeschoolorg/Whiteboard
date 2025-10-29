@@ -1,7 +1,6 @@
 // src/pages/Onboarding.tsx
 import React, { useState } from "react";
 import NavBar from "../Component/NavBar";
-import Footer from "../Component/Footer";
 import { Link } from "react-router-dom";
 
 type Step = {
@@ -275,7 +274,7 @@ const Onboarding: React.FC = () => {
         </div>
       </div>
 
-      <Footer />
+      
     </>
   );
 };

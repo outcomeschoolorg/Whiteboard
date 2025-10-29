@@ -1,6 +1,5 @@
 // src/pages/Signup.tsx
 import { useState } from 'react';
-import Footer from '../Component/Footer';
 import NavBar from '../Component/NavBar';
 
 const Signup = () => {
@@ -161,7 +160,7 @@ const Signup = () => {
       </div>
     </div>
 
-    <Footer/>
+    
     </>
   );
 };

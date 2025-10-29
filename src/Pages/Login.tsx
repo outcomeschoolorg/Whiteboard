@@ -1,6 +1,5 @@
 // src/pages/Login.tsx
 import { useState } from 'react';
-import Footer from '../Component/Footer';
 import NavBar from '../Component/NavBar';
 import { Link, useNavigate } from 'react-router-dom';
 
@@ -87,7 +86,6 @@ const Login = () => {
       </div>
     </div>
 
-    <Footer/>
     </>
   );
 };
