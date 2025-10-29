@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import NavBar from "../Component/NavBar";
-import Footer from "../Component/Footer";
 
 type Step = {
     title: string;
@@ -134,7 +133,6 @@ const Student: React.FC = () => {
                 </div>
             </div>
 
-            <Footer/>
 
         </>
     );

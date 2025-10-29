@@ -8,7 +8,7 @@ const Footer = () => {
   return (
     <>
       <div className="bg-black">
-        <div className="container mx-auto py-16 text-white px-20">
+        <div className="container mx-auto py-16 text-white px-16 lg:px-20">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6 mx-auto items-center text-center justify-center">
             <div className="text-left">
               <div>
