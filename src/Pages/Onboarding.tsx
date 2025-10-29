@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 
 type Step = {
   title: string;
+  instruction: string;
   description: string;
   bullets?: string[];
   type: "step" | "courses" | "help";
@@ -15,6 +16,7 @@ const steps: Step[] = [
   {
     type: "step",
     title: "Step 1: Welcome",
+    instruction: "Hello, volunteer! Thanks for checking out the teacher hub and supporting Outcome School students!",
     description: "Instructor onboarding process",
     bullets: [
       "Read the guide carefully.",
@@ -25,98 +27,160 @@ const steps: Step[] = [
   {
     type: "step",
     title: "Step 2: Vision, Mission, Goals, and Founding Values",
+    instruction: "",
     description: "Outcome School is designed to be a catalyst, not just for skill acquisition, but for transformation...",
-    bullets: ["Read the guide carefully."],
+    bullets: [
+      "Read the guide carefully.",
+      "Mark as done before proceeding to the next step.",
+      "Progress is tracked automatically."],
   },
   {
     type: "step",
     title: "Step 3: Our Students",
-    description: "Carefully follow each step as described in the manual.",
-    bullets: ["Read the guide carefully."],
+     instruction: "Our students come from diverse backgrounds and life situations...",
+     description: "Carefully follow each step as described in the manual.",
+     bullets: [
+       "Read the guide carefully.",
+      "Mark as done before proceeding to the next step.",
+      "Progress is tracked automatically."
+    ],
   },
   {
     type: "step",
     title: "Step 4: Instructor Expectations",
+    instruction: "Our students come from diverse backgrounds and life situations...",
     description: "You won’t be teaching alone. Depending on the course, you’ll be part of a teaching team...",
-    bullets: ["Read the guide carefully."],
+    bullets: [
+      "Read the guide carefully.",
+      "Mark as done before proceeding to the next step.",
+      "Progress is tracked automatically."
+    ],
   },
   {
     type: "step",
     title: "Step 5: Community Guidelines, Availability, Dropout Policy, and Volunteer Rights",
+    instruction: "",
     description: "Outcome School aims to be a safe learning environment for all...",
-    bullets: [],
+    bullets: [
+      "Read the guide carefully.",
+      "Mark as done before proceeding to the next step.",
+      "Progress is tracked automatically."
+    ],
   },
   {
     type: "step",
     title: "Step 6: Tools & Platforms — Course Sheet",
+    instruction: "",
     description: "We use the Course Sheet to organize the course. Volunteers indicate their availability...",
-    bullets: [],
+    bullets: [
+      "Read the guide carefully.",
+      "Mark as done before proceeding to the next step.",
+      "Progress is tracked automatically."
+    ],
   },
   {
     type: "step",
-    title: "Step 7: Tools & Platforms — Slack Communication",
-    description: "Zoom is our video conferencing tool for the classes...",
-    bullets: [],
+    title: "Step 7: Tools & Platforms — Slack Communication and Post-Class Slackbot Check-In",
+    instruction: "",
+    description: "Slack is our primary communication platform...",
+    bullets: [
+      "Read the guide carefully.",
+      "Mark as done before proceeding to the next step.",
+      "Progress is tracked automatically."
+    ],
   },
   {
     type: "step",
-    title: "Step 8: Tools & Platforms — Zoom Setup",
-    description: "Zoom is our video conferencing tool for the classes...",
-    bullets: [],
+    title: "Step 8: Tools & Platforms — Zoom Setup, Host Controls, and Recording Procedures",
+      instruction: "",
+      description: "Zoom is our video conferencing tool for the classes...",
+      bullets: [
+        "Read the guide carefully.",
+        "Mark as done before proceeding to the next step.",
+      "Progress is tracked automatically."
+    ],
   },
   {
     type: "step",
     title: "Step 9: Tools & Platforms — Attendance Tracker",
+    instruction: "",
     description: "The teaching assistant tracks attendance every regular class...",
-    bullets: [],
+    bullets: [
+      "Read the guide carefully.",
+      "Mark as done before proceeding to the next step.",
+      "Progress is tracked automatically."
+    ],
   },
   {
     type: "step",
     title: "Step 10: Tools & Platforms — Google Classroom",
+    instruction: "The teaching assistant tracks attendance every regular class...",
     description: "We use Google Classroom to share material and review projects...",
-    bullets: [],
+    bullets: [
+      "Read the guide carefully.",
+      "Mark as done before proceeding to the next step.",
+      "Progress is tracked automatically."
+    ],
   },
   {
     type: "step",
+    instruction: "",
     title: "Step 11: Tools & Platforms — Class Engagement Tools",
     description: "Outcome School uses Mentimeter and Kahoot to increase engagement...",
-    bullets: [],
+    bullets: [
+      "Read the guide carefully.",
+      "Mark as done before proceeding to the next step.",
+      "Progress is tracked automatically."
+    ],
   },
   {
     type: "step",
     title: "Step 12: Self-Onboarding — Tools Setup and Volunteer Agreement",
-    description: "If you are a returning instructor, you may skip this step...",
-    bullets: [],
+    instruction: "",
+    description: "If you are a returning instructor, you may skip this step. Please set up Slack, Google Calendar, Zoom, Google Classroom, and Course Sheet...",
+    bullets: [
+      "Read the guide carefully.",
+      "Mark as done before proceeding to the next step.",
+      "Progress is tracked automatically."
+    ],
   },
   {
     type: "step",
     title: "Step 13: AI Usage at Outcome School",
-    description: "AI is now a powerful part of how professionals learn and create...",
-    bullets: [],
+    instruction: "",
+    description: "AI is now a powerful part of how professionals learn and create. We expect students to use AI responsibly...",
+    bullets: [
+      "Read the guide carefully.",
+      "Mark as done before proceeding to the next step.",
+      "Progress is tracked automatically"
+    ],
   },
   {
     type: "step",
     title: "Step 14: Instructor Hub",
     description: "Access your teaching tools and resources.",
+    instruction: "",
     bullets: [
       "• Lesson plans, slides, rubrics.",
       "• Attendance tracker, Google Classroom, Slack links.",
       "• Incident reporting and retro templates",
     ],
   },
-  {
-    type: "step",
-    title: "Step 15: Student Hub",
-    description: "Connect, learn, and track your progress.",
-    bullets: [
-      "• Course access and materials",
-      "• Zoom links and recordings.",
-      "• Project submissions and feedback",
-    ],
-  },
+  // {
+  //   type: "step",
+  //   title: "Step 15: Student Hub",
+  //   instruction: "",
+  //   description: "Connect, learn, and track your progress.",
+  //   bullets: [
+  //     "• Course access and materials",
+  //     "• Zoom links and recordings.",
+  //     "• Project submissions and feedback",
+  //   ],
+  // },
   // === COURSES SECTION ===
   {
     type: "courses",
+    instruction: "",
     title: "Courses",
     description: "Explore available programs.",
   },
@@ -124,6 +188,7 @@ const steps: Step[] = [
   {
     type: "help",
     title: "Get Help",
+    instruction: "",
     description: "Find answers or reach our support team.",
   },
 ];
@@ -177,6 +242,7 @@ const Onboarding: React.FC = () => {
           {current.type === "step" && (
             <div className="border-l-4 border-[#5126BF] bg-blue-50 p-6 rounded-md shadow-sm mb-8">
               <h2 className="text-xl font-semibold text-gray-800">{current.title}</h2>
+              <p className="text-gray-600 mt-2">{current.instruction}</p>
               <p className="text-gray-600 mt-2">{current.description}</p>
 
               {current.bullets && current.bullets.length > 0 && (
@@ -193,6 +259,7 @@ const Onboarding: React.FC = () => {
           {current.type === "courses" && (
             <div className="mb-8">
               <h2 className="text-2xl font-semibold text-gray-800 mb-2">{current.title}</h2>
+              {/* <p className="text-gray-600 mb-6">{current.instruction}</p> */}
               <p className="text-gray-600 mb-6">{current.description}</p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
