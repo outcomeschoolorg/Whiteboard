@@ -1,4 +1,3 @@
-import Footer from "../Component/Footer"
 import NavBar from "../Component/NavBar"
 
 
@@ -181,7 +180,6 @@ const Home = () => {
       </div>
 
 
-      <Footer />
 
     </>
   )
