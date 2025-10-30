@@ -10,7 +10,11 @@ const Home = () => {
 
         <div className="container mx-auto w-[80%] py-20">
 
-          <p className="text-center text-[30px] font-semibold mb-5">
+
+          <p className=" text-[40px] font-bold mb-5">
+  Whiteboard
+  </p>
+          <p className=" text-[25px] font-semibold mb-5">
             The unified hub for Outcome School instructors and students.
           </p>
 
