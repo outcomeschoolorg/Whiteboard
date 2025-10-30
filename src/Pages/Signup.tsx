@@ -1,6 +1,5 @@
 // src/pages/Signup.tsx
 import { useState } from 'react';
-import NavBar from '../Component/NavBar';
 
 const Signup = () => {
   const [formData, setFormData] = useState({
@@ -29,7 +28,6 @@ const Signup = () => {
 
   return (
     <>
-    <NavBar/>
     <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-indigo-50 flex items-center justify-center p-4">
       <div className="w-full max-w-2xl">
         <div className="bg-white rounded-2xl shadow-xl p-8 md:p-10">

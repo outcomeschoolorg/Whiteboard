@@ -1,6 +1,5 @@
 // src/pages/Login.tsx
 import { useState } from 'react';
-import NavBar from '../Component/NavBar';
 import { Link, useNavigate } from 'react-router-dom';
 
 const Login = () => {
@@ -17,7 +16,6 @@ const Login = () => {
 
   return (
     <>
-    <NavBar/>
     <div className="min-h-screen bg-gradient-to-br from-purple-50 to-indigo-100 flex items-center justify-center p-4">
       <div className="w-full max-w-md">
         <div className="bg-white rounded-2xl shadow-xl p-8">
