@@ -1,4 +1,3 @@
-// src/pages/onboarding/steps/index.ts
 import { stepEight } from './stepEight';
 import { stepEleven } from './stepEleven';
 import { stepFive } from './stepFive';
@@ -15,21 +14,7 @@ import { stepThirteen } from './stepThirteen';
 import { stepThree } from './stepThree';
 import { stepTwelve } from './stepTwelve';
 import { stepTwo } from './stepTwo';
-// import { vision } from './vision';
-// import { students } from './students';
-// import { expectations } from './expectations';
-// import { community } from './community';
-// import { courseSheet } from './course-sheet';
-// import { slack } from './slack';
-// import { zoom } from './zoom';
-// import { attendance } from './attendance';
-// import { classroom } from './classroom';
-// import { engagement } from './engagement';
-// import { selfOnboarding } from './self-onboarding';
-// import { aiUsage } from './ai-usage';
-// import { instructorHub } from './instructor-hub';
-// import { courses } from './courses';
-// import { help } from './help';
+
 
 export type Step = {
   id: string;
@@ -56,18 +41,4 @@ export const steps: Step[] = [
   stepFifteen,
   stepSixteen,
   
-//   students,
-//   expectations,
-//   community,
-//   courseSheet,
-//   slack,
-//   zoom,
-//   attendance,
-//   classroom,
-//   engagement,
-//   selfOnboarding,
-//   aiUsage,
-//   instructorHub,
-//   courses,
-//   help,
 ];

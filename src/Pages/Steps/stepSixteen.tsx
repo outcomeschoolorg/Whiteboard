@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 
 export const stepSixteen = {
     id: 'support',
-    type: 'step' as const,
+    type: 'help' as const,
     title: 'Find answers or reach our support team',
     component: () => (
         <>

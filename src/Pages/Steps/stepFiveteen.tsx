@@ -1,7 +1,7 @@
 
 export const stepFifteen = {
     id: 'programs',
-    type: 'step' as const,
+    type: 'courses' as const,
     title: 'Explore available programs',
     component: () => (
         <>
