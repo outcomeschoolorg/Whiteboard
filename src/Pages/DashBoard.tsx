@@ -87,13 +87,20 @@ const steps: Step[] = [
     type: "step",
     title: "Step 6: Tools & Platforms — Course Sheet",
     instruction: " <strong>Purpose :</strong> Organize courses, assign availability, and track feedback. Availability codes: Lead | Assist | Not available. Bootcamps include feedback tabs. Update Sheet promptly if your status changes.",
-    description: "We use the Course Sheet to organize the course. Volunteers indicate their availability...",
-    bullets: [
-      "Read the guide carefully.",
-      "Mark as done before proceeding to the next step.",
-      "Progress is tracked automatically."
-    ],
+    description: "We use the Course Sheet to organize the course. Volunteers indicate their availability...                                                                                    <br/> <b>Link: </b> The link to your Course Sheet is pinned in Slack                                <br/> <b>Course Management: </b> We use the Course Sheet to organize the course.                    <br/> <b>Availability & Ownership: </b> Volunteers assign themselves to the session. They show when they are available to teach.",
+   
   },
+  // {
+  //   type: "step",
+  //   title: "Step 6: Tools & Platforms — Course Sheet",
+  //   instruction: " <strong>Purpose :</strong> Organize courses, assign availability, and track feedback. Availability codes: Lead | Assist | Not available. Bootcamps include feedback tabs. Update Sheet promptly if your status changes.",
+  //   description: "We use the Course Sheet to organize the course. Volunteers indicate their availability...",
+  //   bullets: [
+  //     "Read the guide carefully.",
+  //     "Mark as done before proceeding to the next step.",
+  //     "Progress is tracked automatically."
+  //   ],
+  // },
   {
     type: "step",
     title: "Step 7: Tools & Platforms — Slack Communication and Post-Class Slackbot Check-In",
@@ -182,18 +189,7 @@ const steps: Step[] = [
       "• Incident reporting and retro templates",
     ],
   },
-  // {
-  //   type: "step",
-  //   title: "Step 15: Student Hub",
-  //   instruction: "",
-  //   description: "Connect, learn, and track your progress.",
-  //   bullets: [
-  //     "• Course access and materials",
-  //     "• Zoom links and recordings.",
-  //     "• Project submissions and feedback",
-  //   ],
-  // },
-  // === COURSES SECTION ===
+  
   {
     type: "courses",
     instruction: "",
@@ -258,7 +254,6 @@ const DashBoard: React.FC = () => {
           {current.type === "step" && (
             <div className="border-l-4 border-[#5126BF] bg-blue-50 p-6 rounded-md shadow-sm mb-8">
               <h2 className="text-xl font-semibold text-gray-800">{current.title}</h2>
-              {/* <p className="text-gray-600 mt-2">{current.instruction}</p> */}
               <div 
   className="text-gray-700 mt-4 leading-relaxed space-y-3"
   dangerouslySetInnerHTML={{ __html: current.instruction }}
@@ -267,7 +262,6 @@ const DashBoard: React.FC = () => {
   className="text-gray-700 mt-4 leading-relaxed space-y-3"
   dangerouslySetInnerHTML={{ __html: current.description }}
 />
-              {/* <p className="text-gray-600 mt-2">{current.description}</p> */}
 
               {current.bullets && current.bullets.length > 0 && (
                 <ul className="mt-4 list-disc list-inside text-gray-700 space-y-1">

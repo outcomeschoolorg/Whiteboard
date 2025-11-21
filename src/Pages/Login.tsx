@@ -1,17 +1,61 @@
 // src/pages/Login.tsx
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { toast } from 'react-toastify';
+import BaseUrl from '../BaseUrl';
+
+interface LoginResponse {
+  success: boolean;
+  message?: string;
+  token?: string;
+}
+
 
 const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
-  const handleSubmit = (e: React.FormEvent) => {
+const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Add your login logic here
-    console.log('Login:', { email, password });
-    navigate("/dashboard")
+
+    // Client-side validation
+    if (!email.trim() || !password) {
+      toast.error('Please enter both email and password');
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      const response = await fetch(BaseUrl + 'login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ email: email.trim(), password }),
+      });
+
+      const data: LoginResponse = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || 'Login failed');
+      }
+
+      if (data.success) {
+        toast.success('Login successful!');
+        localStorage.setItem('token', data.token || '');
+        navigate('/onboarding')
+      } else {
+        throw new Error(data.message || 'Invalid credentials');
+      }
+    } catch (err: any) {
+      toast.error(err.message || 'Something went wrong. Try again.');
+      setPassword(''); // Clear password on error
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -62,9 +106,10 @@ const Login = () => {
             {/* Submit Button */}
             <button
               type="submit"
+              disabled={loading}
               className="w-full bg-[#5126BF] text-white font-semibold py-3 rounded-lg hover:bg-[#3f1a9e] transition-all duration-200 shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
             >
-              Sign In
+              {loading ? 'Logging in…' : 'Log In'}
             </button>
           </form>
 

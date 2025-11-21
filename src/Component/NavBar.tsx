@@ -1,12 +1,27 @@
 import { useState } from "react";
 import { FaBars, FaTimes } from "react-icons/fa";
 import logo from '../assets/logoo.svg';
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+// import {  useSelector } from "react-redux";
 
 const NavBar: React.FC = () => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
  
   const toggleMenu = () => setIsOpen((prev) => !prev);
+
+   const navigate = useNavigate();
+
+      //  const dispatch = useDispatch();
+    // const { loginUser: loginuser } = useSelector((state:any) => state.login)
+      // const { loginUser: user } = useSelector((state) => state.login)
+    
+        
+
+
+    const LogOut = () => {
+        localStorage.removeItem("token");
+        navigate("/Login", { replace: true })
+    }
  
   return (
     <nav className="shadow-md w-full z-50 bg-black py-4">
@@ -18,17 +33,20 @@ const NavBar: React.FC = () => {
 
         {/* Desktop Menu */}
         <div className="hidden md:flex space-x-6  items-center relative">
-          <Link to="/dashboard" className="text-white">
+          <Link to="/onboarding" className="text-white">
            Dashboard
           </Link>
 
           {/* <Link to="/student" className="text-white">
             Student
-          </Link>   */}
+            </Link>   */}
+            {/* <li className="text-white">
+             {user?.fullName}
+            </li> */}
 
-          <Link to="/login" className="bg-[#5126BF] rounded-[5px] px-[13px] py-[10px] text-[14px] font-semibold text-white">
+          <li onClick={LogOut} className="bg-[#5126BF] rounded-[5px] px-[13px] py-[10px] text-[14px] font-semibold text-white">
             Logout
-          </Link>  
+          </li>  
 
         </div>
 
