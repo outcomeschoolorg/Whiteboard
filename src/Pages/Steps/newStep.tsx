@@ -1,14 +1,14 @@
 import { Link } from "react-router-dom";
 
-export const stepNine = {
-    id: 'Tracker ',
+export const newStep = {
+    id: 'new ',
     type: 'step' as const,
-    title: 'Step 9: Attendance Tracker',
+    title: 'Step 20: Attendance Tracker new oneee',
     component: () => (
         <>
 
             <div className="border-l-4 border-[#5126BF] bg-blue-50 p-6 rounded-md  mb-8">
-                <h2 className="text-xl font-semibold text-gray-800">{stepNine.title}</h2>
+                <h2 className="text-xl font-semibold text-gray-800">{newStep.title}</h2>
                 <div className="text-gray-700 mt-4 leading-relaxed space-y-3" >
                     <p>
                        <b>Link : </b> <br/>

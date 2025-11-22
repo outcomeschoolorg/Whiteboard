@@ -4,7 +4,7 @@ import { stepFive } from './stepFive';
 import { stepFifteen } from './stepFiveteen';
 import { stepFour } from './stepFour';
 import { stepFourteen } from './stepFourteen';
-import { stepNine } from './stepNin';
+import { stepNinee } from './stepNinee';
 import { stepOne } from './stepOne';
 import { stepSeven } from './stepSeven';
 import { stepSix } from './stepSix';
@@ -32,7 +32,7 @@ export const steps: Step[] = [
   stepSix,
   stepSeven,
   stepEight,
-  stepNine,
+  stepNinee,
   stepTen,
   stepEleven,
   stepTwelve,

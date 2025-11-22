@@ -30,7 +30,7 @@ const OnboardingLayout: React.FC = () => {
     <>
       <NavBar />
       <div className="bg-white min-h-screen">
-        <div className="container mx-auto w-[85%] py-12">
+        <div className="container mx-auto w-[90%] lg:w-[85%] py-12">
 
           <h1 className="text-4xl md:text-5xl font-bold mb-8 text-gray-800">
             Onboarding Guide
@@ -50,7 +50,7 @@ const OnboardingLayout: React.FC = () => {
           </div>
 
           {/* Main Content */}
-          <div className="bg-white rounded-2xl shadow-xl p-10 min-h-[500px] mb-10">
+          <div className="bg-white rounded-2xl shadow-xl p-5 lg:p-10 min-h-[500px] mb-10">
             <Outlet />
           </div>
 
