@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import imagee from "../../assets/onee.jpg"
+
 
 export const stepEight = {
     id: 'platforms',
@@ -42,10 +42,6 @@ export const stepEight = {
                         <li className="">Go to the participants list and “Claim host”.</li>
                         <li className="">Sign in with the host key to become the host. </li>
                         <li className="mb-5">You can find the host key (a series of 6 numbers) pinned in the teacher Slack channel.</li>
-
-                        <img src={imagee} alt="image" className="w-100" />
-
-
                         <li className="mt-5">Please make your co-teachers for the sessions co-hosts by right-clicking on their name from the participants list.</li>
                         <li>Please do not forget to record the class. We record only Input and Q&A Sessions.</li>
 
@@ -66,7 +62,21 @@ export const stepEight = {
                     <li className=""> Hosts are allowed to add co-hosts.</li>
                     <li className="">Possibility to send files via meeting chat.</li>
                     <li className=""> Breakout rooms enabled. How to setup breakout rooms Click the links below to watch a video and read an important article.</li>
-                   <li > <Link to="https://www.youtube.com/watch?v=GDKJM6JhyUY" className="hover:underline text-blue-800">Using Breakout Rooms During a Meeting. </Link></li> 
+
+                   {/* <li > <Link to="https://www.youtube.com/watch?v=GDKJM6JhyUY" className="hover:underline text-blue-800">Using Breakout Rooms During a Meeting. </Link></li>  */}
+                   <li className="mb-4">Using Breakout Rooms During a Meeting
+  <iframe
+    
+    height="315"
+    className="rounded-lg my-5 w-full"
+    src="https://www.youtube.com/embed/GDKJM6JhyUY"
+    title="Using Breakout Rooms During a Meeting"
+    frameBorder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowFullScreen
+  ></iframe>
+</li>
+
                    <li> <Link to="https://www.cmu.edu/canvas/teachingonline/zoom/breakoutrooms.html" className="hover:underline text-blue-800">Breakout Rooms in Zoom - Canvas - Carnegie Mellon University
 . </Link></li> 
                 </ul>

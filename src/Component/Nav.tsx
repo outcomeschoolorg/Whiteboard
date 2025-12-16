@@ -18,17 +18,7 @@ const Nav: React.FC = () => {
 
         {/* Desktop Menu */}
          <div className="hidden md:flex space-x-6  items-center relative">
-          {/* <Link to="/dashboard" className="text-white">
-           Dashboard
-          </Link>  */}
-
-          {/* <Link to="/student" className="text-white">
-            Student
-          </Link>   */}
-
-          {/* <Link to="/login" className="bg-[#5126BF] rounded-[5px] px-[13px] py-[10px] text-[14px] font-semibold text-white">
-            Logout
-          </Link>   */}
+      
 
         </div>
 
@@ -41,17 +31,7 @@ const Nav: React.FC = () => {
       {/* Mobile Dropdown Menu */}
       {isOpen && (
         <div className="md:hidden shadow-md">
-          {/* <Link to="/dashboard" className="block px-6 py-3 text-white ">
-            Dashboard
-          </Link> */}
-
-          {/* <Link to="/student" className="block px-6 py-3 text-white ">
-            Student
-          </Link> */}
-
-          {/* <Link to="/login" className="bg-[#5126BF] rounded-[5px] px-[13px] py-[10px] text-[14px] text-center font-semibold text-white block  py-3 ml-5 w-20">
-            LogOut
-          </Link> */}
+         
 
         </div>
       )}

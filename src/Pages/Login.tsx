@@ -3,13 +3,18 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import BaseUrl from '../BaseUrl';
+import axios from 'axios';
+import logo from '../assets/logo.png'
 
 interface LoginResponse {
-  success: boolean;
+  status?: boolean;        // Adjust based on your actual API response
   message?: string;
   token?: string;
+ 
+  data?: {
+    admin?: string;           // Role like "Admin", "Pastor", etc.
+  };
 }
-
 
 const Login = () => {
   const [email, setEmail] = useState('');
@@ -17,7 +22,7 @@ const Login = () => {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
-const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     // Client-side validation
@@ -29,29 +34,40 @@ const handleSubmit = async (e: React.FormEvent) => {
     setLoading(true);
 
     try {
-      const response = await fetch(BaseUrl + 'login', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ email: email.trim(), password }),
+      const response = await axios.post<LoginResponse>(BaseUrl + 'login', {
+        email: email.trim(),
+        password,
       });
 
-      const data: LoginResponse = await response.json();
+      const res = response.data;
 
-      if (!response.ok) {
-        throw new Error(data.message || 'Login failed');
-      }
+      if (res.status) {
+        const role = res.data?.admin;
 
-      if (data.success) {
+        localStorage.setItem('token', res.token || '');
+
         toast.success('Login successful!');
-        localStorage.setItem('token', data.token || '');
-        navigate('/onboarding')
+
+        if (role === 'Admin') {
+          navigate('/admin/dashboard');
+        } else if (role === 'Management') {
+          navigate('/super/super-profile');
+        } else if (role === 'Instructor') {
+          navigate('/pastor/pastor-profile');
+        } else {
+          navigate('/Dashboard');
+        }
       } else {
-        throw new Error(data.message || 'Invalid credentials');
+        toast.error(res.message || 'Invalid credentials');
+        setPassword('');
       }
     } catch (err: any) {
-      toast.error(err.message || 'Something went wrong. Try again.');
+      console.error(err);
+      const errorMessage =
+        err.response?.data?.message ||
+        err.message ||
+        'Something went wrong. Please try again.';
+      toast.error(errorMessage);
       setPassword(''); // Clear password on error
     } finally {
       setLoading(false);
@@ -59,19 +75,18 @@ const handleSubmit = async (e: React.FormEvent) => {
   };
 
   return (
-    <>
     <div className="min-h-screen bg-gradient-to-br from-purple-50 to-indigo-100 flex items-center justify-center p-4">
       <div className="w-full max-w-md">
         <div className="bg-white rounded-2xl shadow-xl p-8">
-          {/* Logo / Title */}
+          {/* Header */}
           <div className="text-center mb-8">
-            <h1 className="text-3xl font-bold text-gray-900">Welcome Back</h1>
-            <p className="text-gray-600 mt-2">Sign in to your account</p>
+            <img src={logo} alt="logo" className='w-[25%] mx-auto' />
+            <p className="text-gray-600 mt-2 text-3xl font-bold uppercase">Sign in</p>
           </div>
 
           {/* Form */}
           <form onSubmit={handleSubmit} className="space-y-6">
-            {/* Email Field */}
+            {/* Email */}
             <div>
               <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
                 Email Address
@@ -87,7 +102,7 @@ const handleSubmit = async (e: React.FormEvent) => {
               />
             </div>
 
-            {/* Password Field */}
+            {/* Password */}
             <div>
               <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
                 Password
@@ -107,7 +122,7 @@ const handleSubmit = async (e: React.FormEvent) => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-[#5126BF] text-white font-semibold py-3 rounded-lg hover:bg-[#3f1a9e] transition-all duration-200 shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
+              className="w-full bg-[#5126BF] text-white font-semibold py-3 rounded-lg hover:bg-[#3f1a9e] disabled:opacity-70 disabled:cursor-not-allowed transition-all duration-200 shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
             >
               {loading ? 'Logging in…' : 'Log In'}
             </button>
@@ -119,17 +134,13 @@ const handleSubmit = async (e: React.FormEvent) => {
               Forgot password?
             </a>
             <span className="mx-2">•</span>
-
-            <Link to="/register"><a href="#" className="text-[#5126BF] hover:underline">
+            <Link to="/register" className="text-[#5126BF] hover:underline">
               Create account
-            </a>
             </Link>
           </div>
         </div>
       </div>
     </div>
-
-    </>
   );
 };
 

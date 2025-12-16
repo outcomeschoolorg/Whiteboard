@@ -1,7 +1,7 @@
 // src/pages/onboarding/OnboardingLayout.tsx
 import React from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { steps } from '../Steps/index';
+import { steps } from '../Student/Steps/index';
 import NavBar from '../../Component/NavBar';
 
 const OnboardingLayout: React.FC = () => {

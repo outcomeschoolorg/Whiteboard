@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+
 
 export const stepTen = {
     id: 'Google',
@@ -29,7 +29,20 @@ export const stepTen = {
                         Students are invited to the sessions through the calendar from the classroom
                     </p>
                     <p>Watch the video below.</p>
-                    <p><Link to="https://www.youtube.com/watch?v=UEFgW--0094&list=PLP7Bvyb3ap44G3Gt_mTxOHoCcIYTBIixg" className="text-blue-700 hover:underline">Set up classes, host virtually, create content, give feedback and more</Link></p>
+                    <p>Set up classes, host virtually, create content, give feedback and more</p>
+
+                    <iframe
+                        height="315"
+                        className="rounded-lg my-5 w-full"
+                        src="https://www.youtube.com/embed/UEFgW--0094?list=PLP7Bvyb3ap44G3Gt_mTxOHoCcIYTBIixg"
+                        title="Set up classes, host virtually, create content, give feedback and more"
+                        frameBorder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                    ></iframe>
+
+
+
 
                     <p><b>How to Upload Materials on Google Classroom </b></p>
                     <ul className="mt-4 list-disc list-inside text-gray-700 space-y-1">

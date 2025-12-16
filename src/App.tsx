@@ -1,16 +1,15 @@
 import { Route, Routes } from 'react-router'
 import { BrowserRouter as Router } from 'react-router-dom'
 import Home from './Pages/Home'
-import Login from './Pages/Login'
-import DashBoard from './Pages/DashBoard'
-import Signup from './Pages/Signup'
-// import Onboarding from './Pages/Onboarding'
 import axios from 'axios'
 import OnboardingHub from './Pages/onboarding/OnboardingHub'
 import OnboardingLayout from './Pages/onboarding/OnboardingLayout'
-import { steps } from './Pages/Steps'
-import Onboarding from './Pages/Onboarding'
-// import { steps } from './pages/onboarding/steps';
+import { steps } from './Pages/Student/Steps'
+import Login from './Pages/Login'
+import Signup from './Pages/Signup'
+import AdminBlog from './Pages/Admin/AdminBlog'
+import AdminEvent from './Pages/Admin/AdminEvent'
+import AdminGuard from './Guard/AdminGuard'
 
 axios.interceptors.request.use((value:any) => {
   value.headers = {
@@ -28,8 +27,6 @@ const App = () => {
       <Route path="/" element={<Home />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Signup />} />
-      <Route path="/dashboard" element={<DashBoard />} />
-      <Route path="/onboard" element={<Onboarding />} />
 
 
 
@@ -48,6 +45,13 @@ const App = () => {
 
       {/* Optional: Redirect root to onboarding */}
       <Route path="*" element={<OnboardingHub />} />
+
+
+      {/* admin */}
+       <Route path="/" element={<AdminGuard />}>
+            <Route path="/admin-blog" element={<AdminBlog />} />
+            <Route path="/admin-event" element={<AdminEvent />} />
+         </Route>
 
 
 

@@ -8,31 +8,23 @@ const Home = () => {
 
       <Nav />
 
-        <div className="container mx-auto w-[80%] py-20">
 
+<div className=" mx-auto items-center justify-center  ">
+  <div className="w-full mx-auto max-w-4xl  px-6 text-center mt-[10em]">
+   
+    <p className="text-xl md:text-3xl font-bold mb-12 text-gray-700 uppercase">
+      The unified hub for Outcome School instructors and students.
+    </p>
 
-          <p className=" text-[40px] font-bold mb-5">
-  Whiteboard
-  </p>
-          <p className=" text-[25px] font-semibold mb-5">
-            The unified hub for Outcome School instructors and students.
-          </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6">
-
-                
-                <div className="bg-[#5126BF] rounded-[5px] text-[20px]  px-[13px] text-center py-[40px] text-[14px] font-semibold text-white">
-            Start Onboarding - Student
-            </div>
-           
-                <Link to="/login">
-                <div className="bg-[#5126BF] rounded-[5px] text-[20px]  px-[13px] text-center py-[40px] text-[14px] font-semibold text-white">
-            Start Onboarding – Instructors
-            </div>
-          </Link> 
-
+    <div className="w-[50%] mx-auto">
+      <Link to="/login">
+        <div className="bg-[#5126BF] hover:bg-[#401a9f] transition-colors rounded-md py-8 px-0 text-2xl uppercase font-bold text-white cursor-pointer shadow-lg">
+          Start Onboarding
+        </div>
+      </Link>
+    </div>
+  </div>
 </div>
-       </div>
 
 
 

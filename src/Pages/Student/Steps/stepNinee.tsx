@@ -62,7 +62,20 @@ export const stepNinee = {
                     </p>
                     <p><b>How to track Attendance?</b></p>
                     <p>Click below and watch video</p>
-                    <p><Link to="https://www.youtube.com/watch?v=g6RWIDaqBRM" className="text-blue-700 hover:underline">Reporting Zoom Meeting Attendance</Link></p>
+                 <p>
+  Reporting Zoom Meeting Attendance
+</p>
+
+<iframe
+  height="315"
+  className="rounded-lg my-5 w-full"
+  src="https://www.youtube.com/embed/g6RWIDaqBRM"
+  title="Reporting Zoom Meeting Attendance"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+  allowFullScreen
+></iframe>
+
 
 
                 </div>

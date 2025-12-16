@@ -2,9 +2,11 @@
 import { useState } from 'react';
 import { toast } from 'react-toastify';
 import BaseUrl from '../BaseUrl'; // Adjust path if needed
+import logo from '../assets/logo.png'
+
 
 interface SignupResponse {
-  success: boolean;
+  status: boolean;
   message?: string;
   token?: string;
   user?: any;
@@ -59,7 +61,7 @@ const Signup = () => {
         throw new Error(data.message || 'Signup failed');
       }
 
-      if (data.success) {
+      if (data.status) {
         toast.success('Account created successfully! Welcome!');
         localStorage.setItem('token', data.token || '');
        window.location.href = '/login';
@@ -81,9 +83,10 @@ const Signup = () => {
           <div className="bg-white rounded-2xl shadow-xl p-8 md:p-10">
             {/* Header */}
             <div className="text-center mb-10">
-              <h1 className="text-3xl md:text-4xl font-bold text-gray-900">Create Your Account</h1>
+            <img src={logo} alt="logo" className='w-[25%] mx-auto' />
+              {/* <h1 className="text-3xl md:text-4xl font-bold text-gray-900">Create Your Account</h1> */}
               <p className="text-gray-600 mt-2 text-lg">
-                Join <span className="font-semibold text-[#5126BF]">Whiteboard</span> to start teaching and learning.
+                Join <span className="font-bold text-xl text-[#5126BF]">Whiteboard</span> to start teaching and learning.
               </p>
             </div>
 
@@ -146,6 +149,7 @@ const Signup = () => {
                   <option value="">Select your role</option>
                   <option value="instructor">Instructor</option>
                   <option value="student">Student</option>
+                  <option value="student">Admin</option>
                 </select>
               </div>
 
