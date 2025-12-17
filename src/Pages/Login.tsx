@@ -12,7 +12,7 @@ interface LoginResponse {
   token?: string;
  
   data?: {
-    admin?: string;           // Role like "Admin", "Pastor", etc.
+    role?: string;           // Role like "Admin", "Pastor", etc.
   };
 }
 
@@ -40,9 +40,10 @@ const Login = () => {
       });
 
       const res = response.data;
-
+      
       if (res.status) {
-        const role = res.data?.admin;
+        const role = res.data?.role;
+        console.log(role)
 
         localStorage.setItem('token', res.token || '');
 
@@ -50,12 +51,13 @@ const Login = () => {
 
         if (role === 'Admin') {
           navigate('/admin/dashboard');
-        } else if (role === 'Management') {
+        } else if (role === 'management') {
           navigate('/super/super-profile');
-        } else if (role === 'Instructor') {
+        } else if (role === 'instructor') {
           navigate('/pastor/pastor-profile');
-        } else {
-          navigate('/Dashboard');
+        }
+        else if (role === 'student') {
+          navigate('/onboarding');
         }
       } else {
         toast.error(res.message || 'Invalid credentials');

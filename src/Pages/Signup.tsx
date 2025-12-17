@@ -149,7 +149,7 @@ const Signup = () => {
                   <option value="">Select your role</option>
                   <option value="instructor">Instructor</option>
                   <option value="student">Student</option>
-                  <option value="student">Admin</option>
+                  <option value="Admin">Admin</option>
                 </select>
               </div>
 

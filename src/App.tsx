@@ -44,7 +44,7 @@ const App = () => {
       </Route>
 
       {/* Optional: Redirect root to onboarding */}
-      <Route path="*" element={<OnboardingHub />} />
+      <Route path="*" element={<Home />} />
 
 
       {/* admin */}
