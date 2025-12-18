@@ -49,9 +49,12 @@ const AdminNav: React.FC<AdminNavProps> = ({ user }) => {
           <Link to="/admin/admin-event" className="hover:text-gray-300 transition">
             Event
           </Link>
+
+          
+
           <p
             onClick={handleLogOut}
-            className="cursor-pointer hover:text-red-400 transition px-4"
+            className="cursor-pointer hover:text-gray-300 transition px-4"
           >
             Logout
           </p>

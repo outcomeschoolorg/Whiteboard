@@ -52,9 +52,9 @@ const Login = () => {
         if (role === 'admin') {
           navigate('/admin/admin-blog');
         } else if (role === 'management') {
-          navigate('/super/super-profile');
+          navigate('/management/management');
         } else if (role === 'instructor') {
-          navigate('/pastor/pastor-profile');
+          navigate('/instructor/instructor');
         }
         else if (role === 'student') {
           navigate('/onboarding');
