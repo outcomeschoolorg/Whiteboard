@@ -82,7 +82,7 @@ const AdminNav: React.FC<AdminNavProps> = ({ user }) => {
             </button>
             {dropdown === "users" && (
               <div className="absolute left-0 mt-2 bg-white text-black rounded-md shadow-lg w-40">
-                <Link to="/admin/admin-student" className="block px-4 py-2 bg-white hover:bg-gray-200">
+                <Link to="/admin/admin-students" className="block px-4 py-2 bg-white hover:bg-gray-200">
                   Students
                 </Link>
                 <Link to="/admin/admin-instructors" className="block px-4 py-2 hover:bg-gray-200">
