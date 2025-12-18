@@ -49,8 +49,8 @@ const Login = () => {
 
         toast.success('Login successful!');
 
-        if (role === 'Admin') {
-          navigate('/admin/dashboard');
+        if (role === 'admin') {
+          navigate('/admin/admin-blog');
         } else if (role === 'management') {
           navigate('/super/super-profile');
         } else if (role === 'instructor') {

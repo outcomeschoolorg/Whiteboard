@@ -16,7 +16,6 @@ const Signup = () => {
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
-    username: '',
     password: '',
     role: '',
     education: '',
@@ -37,7 +36,7 @@ const Signup = () => {
     e.preventDefault();
 
     // Basic validation
-    const required = ['fullName', 'email', 'username', 'password', 'role'];
+    const required = ['fullName', 'email', 'password', 'role'];
     const missing = required.find(field => !formData[field as keyof typeof formData]?.trim());
     if (missing) {
       toast.error(`Please fill in ${missing.replace(/([A-Z])/g, ' $1').toLowerCase()}`);
@@ -115,14 +114,8 @@ const Signup = () => {
 
               {/* Row 2 */}
               <div className="grid md:grid-cols-2 gap-6">
-                <InputField
-                  label="Username"
-                  name="username"
-                  value={formData.username}
-                  onChange={handleChange}
-                  placeholder="johndoe123"
-                  required
-                />
+               
+
                 <InputField
                   label="Password"
                   name="password"
@@ -132,9 +125,6 @@ const Signup = () => {
                   placeholder="••••••••"
                   required
                 />
-              </div>
-
-              {/* Role */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                   Role (Instructor/Student)
@@ -149,9 +139,12 @@ const Signup = () => {
                   <option value="">Select your role</option>
                   <option value="instructor">Instructor</option>
                   <option value="student">Student</option>
-                  <option value="Admin">Admin</option>
+                  <option value="admin"> Admin</option>
                 </select>
               </div>
+              </div>
+
+              {/* Role */}
 
               {/* Textarea Fields */}
               <TextareaField

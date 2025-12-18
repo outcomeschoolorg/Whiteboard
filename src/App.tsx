@@ -10,6 +10,7 @@ import Signup from './Pages/Signup'
 import AdminBlog from './Pages/Admin/AdminBlog'
 import AdminEvent from './Pages/Admin/AdminEvent'
 import AdminGuard from './Guard/AdminGuard'
+import AdminManagement from './Pages/Admin/AdminManagement'
 
 axios.interceptors.request.use((value:any) => {
   value.headers = {
@@ -48,9 +49,10 @@ const App = () => {
 
 
       {/* admin */}
-       <Route path="/" element={<AdminGuard />}>
-            <Route path="/admin-blog" element={<AdminBlog />} />
-            <Route path="/admin-event" element={<AdminEvent />} />
+       <Route path="/admin" element={<AdminGuard />}>
+            <Route path="admin-blog" element={<AdminBlog />} />
+            <Route path="admin-event" element={<AdminEvent />} />
+            <Route path="management" element={<AdminManagement/>} />
          </Route>
 
 
