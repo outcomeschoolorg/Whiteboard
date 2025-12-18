@@ -39,7 +39,7 @@ const AdminStudents = () => {
         if (!window.confirm("Are you sure you want to delete this user?")) return;
 
         try {
-            await axios.delete(`${BaseUrl}DeleteManagement/${id}`);
+            await axios.delete(`${BaseUrl}deleteStudent/${id}`);
             fetchStudents();
             toast.success("User deleted successfully");
         } catch (err) {
