@@ -18,8 +18,12 @@ interface AdminNavProps {
 const AdminNav: React.FC<AdminNavProps> = ({ user }) => {
   const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState<boolean>(false);
+  const [dropdown, setDropdown] = useState(null);
+
 
   const toggleMenu = () => setIsOpen((prev) => !prev);
+  const toggleDropdown = (menu:any) => setDropdown(dropdown === menu ? null : menu);
+
 
   const handleLogOut = (e: MouseEvent<HTMLParagraphElement>) => {
     e.preventDefault();
@@ -43,14 +47,52 @@ const AdminNav: React.FC<AdminNavProps> = ({ user }) => {
           <Link to="/admin/management" className="hover:text-gray-300 transition">
             Management
           </Link>
-          <Link to="/admin/admin-blog" className="hover:text-gray-300 transition">
+          {/* <Link to="/admin/admin-blog" className="hover:text-gray-300 transition">
             Blog
           </Link>
           <Link to="/admin/admin-event" className="hover:text-gray-300 transition">
             Event
-          </Link>
+          </Link> */}
 
-          
+           <div className="relative">
+            <button
+              onClick={() => toggleDropdown("resources")}
+              className="text-white focus:outline-none  font-semibold"
+            >
+              Resources ▾
+            </button>
+            {dropdown === "resources" && (
+              <div className="absolute left-0 mt-2 bg-white text-black rounded-md shadow-lg w-40">
+                <Link to="/admin/admin-blog" className="block px-4 py-2 bg-white hover:bg-gray-200">
+                  Blog
+                </Link>
+                <Link to="/admin/admin-event" className="block px-4 py-2 hover:bg-gray-200">
+                  Event
+                </Link>
+              </div>
+            )}
+          </div>
+
+           <div className="relative">
+            <button
+              onClick={() => toggleDropdown("users")}
+              className="text-white focus:outline-none  font-semibold"
+            >
+              User ▾
+            </button>
+            {dropdown === "users" && (
+              <div className="absolute left-0 mt-2 bg-white text-black rounded-md shadow-lg w-40">
+                <Link to="/admin/admin-student" className="block px-4 py-2 bg-white hover:bg-gray-200">
+                  Students
+                </Link>
+                <Link to="/admin/admin-instructors" className="block px-4 py-2 hover:bg-gray-200">
+                  Instructors
+                </Link>
+              </div>
+            )}
+          </div>
+
+
 
           <p
             onClick={handleLogOut}
@@ -76,15 +118,57 @@ const AdminNav: React.FC<AdminNavProps> = ({ user }) => {
           <Link to="/admin/management" className="block px-6 py-4 hover:bg-gray-700" onClick={() => setIsOpen(false)}>
             Management
           </Link>
-          <Link to="/admin/admin-blog" className="block px-6 py-4 hover:bg-gray-700" onClick={() => setIsOpen(false)}>
+          {/* <Link to="/admin/admin-blog" className="block px-6 py-4 hover:bg-gray-700" onClick={() => setIsOpen(false)}>
             Blog
           </Link>
           <Link to="/admin/admin-event" className="block px-6 py-4 hover:bg-gray-700" onClick={() => setIsOpen(false)}>
             Event
-          </Link>
+          </Link> */}
+
+          <div className="relative">
+            <button
+              onClick={() => toggleDropdown("resources")}
+              className="text-white focus:outline-none ml-6 mt-2  font-semibold"
+            >
+              Resources ▾
+            </button>
+            {dropdown === "resources" && (
+              <div className="absolute ml-5 mt-2 bg-white text-black rounded-md shadow-lg w-40">
+                <Link to="/admin/admin-blog" className="block px-4 py-2 hover:bg-gray-700 hover:text-white">
+                  Blog
+                </Link>
+                <Link to="/admin/admin-event" className="block px-4 py-2 hover:bg-gray-700 hover:text-white">
+                  Event
+                </Link>
+
+              </div>
+            )}
+          </div>
+
+          <div className="relative">
+            <button
+              onClick={() => toggleDropdown("users")}
+              className="text-white focus:outline-none ml-6 mt-4 font-semibold"
+            >
+              Users ▾
+            </button>
+            {dropdown === "users" && (
+              <div className="absolute ml-5 mt-5 bg-white text-black rounded-md shadow-lg w-40">
+                <Link to="/admin/admin-students" className="block px-4 py-2 hover:bg-gray-700 hover:text-white">
+                  Students
+                </Link>
+                <Link to="/admin/admin-instructors" className="block px-4 py-2 hover:bg-gray-700 hover:text-white">
+                  Instructor
+                </Link>
+
+              </div>
+            )}
+          </div>
+
+
           <p
             onClick={handleLogOut}
-            className="block px-6 py-4 text-red-400 hover:bg-red-900 cursor-pointer"
+            className="block px-6 py-4 hover:bg-gray-700 cursor-pointer"
           >
             Logout
           </p>
