@@ -57,7 +57,7 @@ const Login = () => {
           navigate('/onboarding');
         }
         else if (role === 'student') {
-          navigate('/student/student-dashboard');
+          navigate('/student/welcome');
         }
       } else {
         toast.error(res.message || 'Invalid credentials');

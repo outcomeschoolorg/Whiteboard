@@ -4,7 +4,7 @@ import Home from './Pages/Home'
 import axios from 'axios'
 import OnboardingHub from './Pages/onboarding/OnboardingHub'
 import OnboardingLayout from './Pages/onboarding/OnboardingLayout'
-import { steps } from './Pages/Student/Steps'
+import { steps } from './Pages/Instructor/Steps'
 import Login from './Pages/Login'
 import Signup from './Pages/Signup'
 import AdminBlog from './Pages/Admin/AdminBlog'
@@ -13,6 +13,8 @@ import AdminGuard from './Guard/AdminGuard'
 import AdminManagement from './Pages/Admin/AdminManagement'
 import AdminStudents from './Pages/Admin/AdminStudents'
 import AdminInstructors from './Pages/Admin/AdminInstructors'
+import StudentHome from './Pages/Student/StudentHome'
+import StudentWelcome from './Pages/Student/studentWelcome'
 
 axios.interceptors.request.use((value:any) => {
   value.headers = {
@@ -58,6 +60,11 @@ const App = () => {
             <Route path="admin-students" element={<AdminStudents/>} />
             <Route path="admin-instructors" element={<AdminInstructors/>} />
          </Route>
+
+
+         {/* student */}
+            <Route path="/student/home" element={<StudentHome/>} />
+            <Route path="/student/welcome" element={<StudentWelcome/>} />
 
 
 

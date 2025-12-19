@@ -1,7 +1,7 @@
 // src/pages/onboarding/OnboardingHub.tsx
 import { Link } from 'react-router-dom';
 import NavBar from '../../Component/NavBar';
-import { steps } from '../Student/Steps/index';
+import { steps } from '../Instructor/Steps/index';
 
 const OnboardingHub = () => {
   return (
