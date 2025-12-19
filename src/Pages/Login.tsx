@@ -54,10 +54,10 @@ const Login = () => {
         } else if (role === 'management') {
           navigate('/management/management');
         } else if (role === 'instructor') {
-          navigate('/instructor/instructor');
+          navigate('/onboarding');
         }
         else if (role === 'student') {
-          navigate('/onboarding');
+          navigate('/student/student-dashboard');
         }
       } else {
         toast.error(res.message || 'Invalid credentials');
