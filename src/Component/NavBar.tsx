@@ -11,9 +11,7 @@ const NavBar: React.FC = () => {
 
    const navigate = useNavigate();
 
-      //  const dispatch = useDispatch();
     // const { loginUser: loginuser } = useSelector((state:any) => state.login)
-      // const { loginUser: user } = useSelector((state) => state.login)
     
         
 
@@ -33,20 +31,18 @@ const NavBar: React.FC = () => {
 
         {/* Desktop Menu */}
         <div className="hidden md:flex space-x-6  items-center relative">
-          <Link to="/onboarding" className="text-white">
+          <Link to="/onboarding/welcome" className="text-white">
            Dashboard
           </Link>
+          
 
-          {/* <Link to="/student" className="text-white">
-            Student
-            </Link>   */}
-            {/* <li className="text-white">
-             {user?.fullName}
-            </li> */}
+            {/* <p className="text-white">
+             {loginuser?.fullName}
+            </p> */}
 
-          <li onClick={LogOut} className="bg-[#5126BF] rounded-[5px] px-[13px] py-[10px] text-[14px] font-semibold text-white">
+          <p onClick={LogOut} className="bg-[#5126BF] cursor-pointer rounded-[5px] px-[13px] py-[10px] text-[14px] font-semibold text-white">
             Logout
-          </li>  
+          </p>  
 
         </div>
 
@@ -59,17 +55,15 @@ const NavBar: React.FC = () => {
       {/* Mobile Dropdown Menu */}
       {isOpen && (
         <div className="md:hidden shadow-md">
-          <Link to="/dashboard" className="block px-6 py-3 text-white ">
+          <Link to="/onboarding/welcome" className="block px-6 py-3 text-white ">
             Dashboard
           </Link>
 
-          {/* <Link to="/student" className="block px-6 py-3 text-white ">
-            Student
-          </Link> */}
+          
 
-          <Link to="/login" className="bg-[#5126BF] rounded-[5px] px-[13px] py-[10px] text-[14px] text-center font-semibold text-white block  py-3 ml-5 w-20">
+          <p onClick={LogOut} className="bg-[#5126BF] cursor-pointer rounded-[5px] px-[13px] py-[10px] text-[14px] text-center font-semibold text-white block  py-3 ml-5 w-20">
             LogOut
-          </Link>
+          </p>
 
         </div>
       )}

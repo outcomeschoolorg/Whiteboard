@@ -1,42 +1,39 @@
-import  { useEffect, useState } from 'react'
+import { useEffect } from 'react';
 import { useDispatch } from 'react-redux';
-import { Outlet, useNavigate } from 'react-router';
+import { Navigate, Outlet } from 'react-router-dom';
 import axios from 'axios';
 import { setuser } from '../Slices/UserSlices';
 import BaseUrl from '../BaseUrl';
 
 const UserGuard = () => {
-    const dispatch = useDispatch();
-    const [component, setComponent] = useState(
-        <div className='text-center d-flex justify-content-center align-items-center' style={{ minHeight: "100vh", top: '50%' }}>
-            <div className="spinner-grow text-dark" role="status">
-                <span className="sr-only">Loading...</span>
-            </div>
-        </div>)
+  const dispatch = useDispatch();
+  const token = localStorage.getItem('token');
 
-    const navigate = useNavigate()
-    useEffect(() => {
+  useEffect(() => {
+    if (token) {
+      axios.get(BaseUrl + "getUser")
+        .then(res => {
+          if (res.data.success) {
+            dispatch(setuser(res.data.data));
+          } else {
+            // Invalid response → log out
+            localStorage.removeItem('token');
+          }
+        })
+        .catch(err => {
+          console.error("User fetch failed:", err);
+          localStorage.removeItem('token'); // Clear invalid token
+        });
+    }
+  }, [dispatch, token]);
 
-        if (localStorage.token) {
-            axios.get(BaseUrl + "getUser").then(res => {
-                if (res.data.success) {
-                    dispatch(setuser(res.data.data));
-                    setComponent(
-                        <div style={{ position: "relative" }}>
-                            <Outlet />
-                        </div>
-                    );
-                }
-            }).catch(err => {
-                console.log(err);
-            });
-        } else {
-            navigate("/login");
-        }
+  // If no token → redirect to login
+  if (!token) {
+    return <Navigate to="/login" replace />;
+  }
 
-    }, [dispatch, navigate, setComponent]);
+  // If token exists → render the protected content
+  return <Outlet />;
+};
 
-    return component;
-}
-
-export default UserGuard
+export default UserGuard;

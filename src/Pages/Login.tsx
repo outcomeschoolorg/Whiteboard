@@ -10,7 +10,7 @@ interface LoginResponse {
   status?: boolean;        // Adjust based on your actual API response
   message?: string;
   token?: string;
- 
+
   data?: {
     role?: string;           // Role like "Admin", "Pastor", etc.
   };
@@ -40,26 +40,53 @@ const Login = () => {
       });
 
       const res = response.data;
-      
-      if (res.status) {
-        const role = res.data?.role;
-        console.log(role)
 
-        localStorage.setItem('token', res.token || '');
+  //     if (res.status) {
+  //       const role = res.data?.role;
+  //       console.log(role)
 
-        toast.success('Login successful!');
+  //       localStorage.setItem('token', res.token || '');
 
-        if (role === 'admin') {
-          navigate('/admin/admin-blog');
-        } else if (role === 'management') {
-          navigate('/management/management');
-        } else if (role === 'instructor') {
-          navigate('/onboarding');
-        }
-        else if (role === 'student') {
-          navigate('/student/welcome');
-        }
-      } else {
+  //       toast.success('Login successful!');
+
+  //       if (role === 'admin') {
+  //         navigate('/admin/admin-blog');
+  //       } else if (role === 'management') {
+  //         navigate('/management/management');
+  //       } else if (role === 'instructor') {
+  //         navigate('/instructor/home');
+  //       }
+  //       else if (role === 'student') {
+  //         navigate('/student/welcome');
+  //       }
+  //       else {
+  //   navigate('/');
+  // }
+  //     } 
+  
+  if (res.status) {
+  const role = res.data?.role;
+  console.log(role);
+
+  localStorage.setItem('token', res.token || '');
+
+  toast.success('Login successful!');
+
+  if (role === 'admin') {
+    navigate('/admin/admin-blog');
+  } else if (role === 'management') {
+    navigate('/management/management');
+  } else if (role === 'instructor') {
+    navigate('/instructor/home');  // ← Fixed here
+  } else if (role === 'student') {
+    navigate('/student/welcome');
+  } else {
+    // Optional fallback
+    navigate('/');
+  }
+}
+  
+  else {
         toast.error(res.message || 'Invalid credentials');
         setPassword('');
       }
