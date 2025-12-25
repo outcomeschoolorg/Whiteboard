@@ -18,6 +18,12 @@ import StudentsWelcome from './Pages/Student/StudentsWelcome'
 import UserGuard from './Guard/UserGuard'
 import InstructorHome from './Pages/Instructor/InstructorHome'
 import InstructorWelcome from './Pages/Instructor/InstructorWelcome'
+import StudentGuard from './Guard/StudentGuard'
+import StudentVideo from './Pages/Student/StudentVideo'
+import StepOne from './Pages/Student/StudentSteps/StepOne'
+import StepTwo from './Pages/Student/StudentSteps/StepsTwo'
+import StepThree from './Pages/Student/StudentSteps/StepThree'
+import StepFour from './Pages/Student/StudentSteps/StepFour'
 
 axios.interceptors.request.use((value: any) => {
   value.headers = {
@@ -68,8 +74,18 @@ const App = () => {
 
 
         {/* student */}
-        <Route path="/student/home" element={<StudentHome />} />
-        <Route path="/student/welcome" element={<StudentsWelcome />} />
+        <Route path="/student" element={<StudentGuard />}>
+        
+        <Route path="welcome" element={<StudentsWelcome />} />
+        <Route path="home" element={<StudentHome />} />
+        <Route path="video" element={<StudentVideo />} />
+
+        </Route>
+
+        <Route path="onboarding/step-one" element={<StepOne />} />
+        <Route path="onboarding/step-two" element={<StepTwo />} />
+        <Route path="onboarding/step-three" element={<StepThree />} />
+        <Route path="onboarding/step-four" element={<StepFour />} />
 
 
 

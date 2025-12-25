@@ -9,12 +9,7 @@ const WelcomeNav: React.FC = () => {
   const toggleMenu = () => setIsOpen((prev) => !prev);
 
    const navigate = useNavigate();
-
-      
-    
-        
-
-
+   
     const LogOut = () => {
         localStorage.removeItem("token");
         navigate("/Login", { replace: true })

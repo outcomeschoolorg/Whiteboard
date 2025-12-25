@@ -14,7 +14,7 @@ const StudentsWelcome = () => {
         <div className=' mt-[5em] items-center mx-auto text-white justify-center'>
             <p className=' font-bold w-[90%] text-8xl'>Welcome to <br/> Outcome School </p>
             <p className='mt-10 mr-5 font-medium text-4xl'>Your Journey Begins Now</p>
-           <Link  to="/student/home">
+           <Link  to="/student/video">
             <button className='color px-8 py-3 rounded-sm uppercase font-medium text-xl mt-5'>
                 Start
             </button> 
