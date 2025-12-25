@@ -1,9 +1,9 @@
-// src/pages/onboarding/Step12.tsx
+
 import { useNavigate } from 'react-router-dom';
-import githubLogo from '../../assets/github-logo.svg'; // ← Add official GitHub logo here
+// import githubLogo from '../../assets/github-logo.svg'; 
 import StudentWelcomeNav from '../StudentWelcomeNav';
 
-const TOTAL_STEPS = 12; // Update if you have more steps
+const TOTAL_STEPS = 12; 
 
 const StepTwelve = () => {
   const navigate = useNavigate();
@@ -32,42 +32,50 @@ const StepTwelve = () => {
 
         {/* Step Title with GitHub Logo */}
         <div className="flex items-center justify-center gap-4 mb-8">
-          <img src={githubLogo} alt="GitHub Logo" className="w-12 h-12" />
+            <i className="fa-brands fa-github"></i>
+          {/* <img src={githubLogo} alt="GitHub Logo" className="w-12 h-12" /> */}
           <h1 className="text-3xl md:text-4xl font-bold text-indigo-900">
             Step 12: Tools & Platforms — GitHub
           </h1>
         </div>
 
         <p className="text-lg md:text-xl text-gray-700 leading-relaxed mb-8 text-center">
-          <img src={githubLogo} alt="GitHub" className="inline-block w-8 h-8 mr-2 align-middle" />
+            <i className="fa-brands fa-github"></i>
+          {/* <img src={githubLogo} alt="GitHub" className="inline-block w-8 h-8 mr-2 align-middle" /> */}
           GitHub teaches <strong className="text-indigo-700">real-world engineering practices</strong>.
         </p>
 
         {/* What Students Will Do */}
         <section className="mb-12 bg-indigo-50 p-8 rounded-xl">
           <h2 className="text-2xl font-bold text-indigo-900 mb-6 flex items-center gap-3">
-            <img src={githubLogo} alt="GitHub" className="w-8 h-8" />
+            {/* <img src={githubLogo} alt="GitHub" className="w-8 h-8" /> */}
+            <i className="fa-brands fa-github"></i>
             Students will:
           </h2>
           <ul className="space-y-6 text-lg text-gray-800">
             <li className="flex items-start gap-4">
-              <img src={githubLogo} alt="GitHub" className="w-6 h-6 mt-1 flex-shrink-0" />
+            <i className="fa-brands fa-github"></i>
+              {/* <img src={githubLogo} alt="GitHub" className="w-6 h-6 mt-1 flex-shrink-0" /> */}
               <span>Host projects publicly or privately</span>
             </li>
             <li className="flex items-start gap-4">
-              <img src={githubLogo} alt="GitHub" className="w-6 h-6 mt-1 flex-shrink-0" />
+                            <i className="fa-brands fa-github"></i>
+              {/* <img src={githubLogo} alt="GitHub" className="w-6 h-6 mt-1 flex-shrink-0" /> */}
               <span>Collaborate using branches and pull requests</span>
             </li>
             <li className="flex items-start gap-4">
-              <img src={githubLogo} alt="GitHub" className="w-6 h-6 mt-1 flex-shrink-0" />
+                            <i className="fa-brands fa-github"></i>
+              {/* <img src={githubLogo} alt="GitHub" className="w-6 h-6 mt-1 flex-shrink-0" /> */}
               <span>Track changes with version control</span>
             </li>
             <li className="flex items-start gap-4">
-              <img src={githubLogo} alt="GitHub" className="w-6 h-6 mt-1 flex-shrink-0" />
+                            <i className="fa-brands fa-github"></i>
+              {/* <img src={githubLogo} alt="GitHub" className="w-6 h-6 mt-1 flex-shrink-0" /> */}
               <span>Write professional READMEs and documentation</span>
             </li>
             <li className="flex items-start gap-4">
-              <img src={githubLogo} alt="GitHub" className="w-6 h-6 mt-1 flex-shrink-0" />
+                            <i className="fa-brands fa-github"></i>
+              {/* <img src={githubLogo} alt="GitHub" className="w-6 h-6 mt-1 flex-shrink-0" /> */}
               <span>Build a public portfolio for employers to see</span>
             </li>
           </ul>
@@ -76,7 +84,8 @@ const StepTwelve = () => {
         {/* Example Workflow */}
         <section className="mb-12">
           <h2 className="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-3">
-            <img src={githubLogo} alt="GitHub" className="w-8 h-8" />
+            {/* <img src={githubLogo} alt="GitHub" className="w-8 h-8" /> */}
+                        <i className="fa-brands fa-github"></i>
             Example Workflow
           </h2>
           <ol className="list-decimal list-inside space-y-4 text-lg text-gray-800 ml-6">
@@ -93,7 +102,8 @@ const StepTwelve = () => {
         {/* What is GitHub? */}
         <section className="mb-12 text-center">
           <h3 className="text-2xl font-bold text-gray-800 mb-6 flex justify-center items-center gap-3">
-            <img src={githubLogo} alt="GitHub" className="w-8 h-8" />
+            {/* <img src={githubLogo} alt="GitHub" className="w-8 h-8" /> */}
+                        <i className="fa-brands fa-github"></i>
             What is GitHub?
           </h3>
           <a
@@ -103,7 +113,8 @@ const StepTwelve = () => {
             className="text-indigo-600 hover:underline text-lg font-medium inline-flex items-center gap-2"
           >
             Official GitHub Getting Started Guide →
-            <img src={githubLogo} alt="GitHub" className="w-6 h-6" />
+                        <i className="fa-brands fa-github"></i>
+            {/* <img src={githubLogo} alt="GitHub" className="w-6 h-6" /> */}
           </a>
         </section>
 

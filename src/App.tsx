@@ -24,6 +24,14 @@ import StepOne from './Pages/Student/StudentSteps/StepOne'
 import StepTwo from './Pages/Student/StudentSteps/StepsTwo'
 import StepThree from './Pages/Student/StudentSteps/StepThree'
 import StepFour from './Pages/Student/StudentSteps/StepFour'
+import StepFive from './Pages/Student/StudentSteps/StepFive'
+import StepSix from './Pages/Student/StudentSteps/StepSix'
+import StepSeven from './Pages/Student/StudentSteps/StepSeven'
+import StepEight from './Pages/Student/StudentSteps/StepEight'
+import StepNine from './Pages/Student/StudentSteps/StepNine'
+import StepTen from './Pages/Student/StudentSteps/StepTen'
+import StepEleven from './Pages/Student/StudentSteps/StepEleven'
+import StepTwelve from './Pages/Student/StudentSteps/StepTwelve'
 
 axios.interceptors.request.use((value: any) => {
   value.headers = {
@@ -86,7 +94,14 @@ const App = () => {
         <Route path="onboarding/step-two" element={<StepTwo />} />
         <Route path="onboarding/step-three" element={<StepThree />} />
         <Route path="onboarding/step-four" element={<StepFour />} />
-        <Route path="onboarding/step-four" element={<StepFour />} />
+        <Route path="onboarding/step-five" element={<StepFive />} />
+        <Route path="onboarding/step-six" element={<StepSix />} />
+        <Route path="onboarding/step-seven" element={<StepSeven />} />
+        <Route path="onboarding/step-eight" element={<StepEight />} />
+        <Route path="onboarding/step-nine" element={<StepNine />} />
+        <Route path="onboarding/step-ten" element={<StepTen />} />
+        <Route path="onboarding/step-eleven" element={<StepEleven />} />
+        <Route path="onboarding/step-twelve" element={<StepTwelve />} />
 
 
 
