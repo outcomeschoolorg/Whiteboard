@@ -12,7 +12,7 @@ const StepOne = () => {
       <div className="max-w-6xl mx-auto bg-white rounded-2xl shadow-2xl p-8 md:p-12">
         {/* Header */}
         <h1 className="text-4xl md:text-5xl font-extrabold text-center text-indigo-900 mb-8">
-          Step 1: Start Student Onboarding (Welcome)
+          Step 1: Start Student Onboarding (Welcome) 
         </h1>
 
         {/* Main Welcome Message */}

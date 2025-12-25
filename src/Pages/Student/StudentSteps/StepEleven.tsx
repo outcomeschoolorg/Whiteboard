@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import vscodeLogo from '../../assets/vscode-logo.svg'; // ← Add official VS Code logo here
 import StudentWelcomeNav from '../StudentWelcomeNav';
 
-const TOTAL_STEPS = 11; // Update if you have more steps
+const TOTAL_STEPS = 12; // Update if you have more steps
 
 const StepEleven = () => {
   const navigate = useNavigate();

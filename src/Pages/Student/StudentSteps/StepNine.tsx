@@ -1,15 +1,18 @@
 // src/pages/onboarding/Step9.tsx
 import { useNavigate } from 'react-router-dom';
 import codepenLogo from '../../assets/codepen-logo.svg'; // ← Add official CodePen logo here
+import StudentWelcomeNav from '../StudentWelcomeNav';
 
-const TOTAL_STEPS = 9; // Update if you have more steps
+const TOTAL_STEPS = 12; // Update if you have more steps
 
-const Step9 = () => {
+const StepNine = () => {
   const navigate = useNavigate();
   const currentStep = 9;
   const progressPercentage = (currentStep / TOTAL_STEPS) * 100;
 
   return (
+     <>
+      <StudentWelcomeNav />
     <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 py-12 px-6">
       <div className="max-w-4xl mx-auto bg-white rounded-2xl shadow-2xl p-8 md:p-12">
         {/* Progress Bar */}
@@ -110,7 +113,8 @@ const Step9 = () => {
         </div>
       </div>
     </div>
+    </>
   );
 };
 
-export default Step9;
+export default StepNine;

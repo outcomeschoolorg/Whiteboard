@@ -86,6 +86,7 @@ const App = () => {
         <Route path="onboarding/step-two" element={<StepTwo />} />
         <Route path="onboarding/step-three" element={<StepThree />} />
         <Route path="onboarding/step-four" element={<StepFour />} />
+        <Route path="onboarding/step-four" element={<StepFour />} />
 
 
 

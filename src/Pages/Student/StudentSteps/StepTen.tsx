@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import googleLogo from '../../assets/google-logo.svg'; // Reuse the same Google logo from Step 7
 import StudentWelcomeNav from '../StudentWelcomeNav';
 
-const TOTAL_STEPS = 10; // Update if you have more steps
+const TOTAL_STEPS = 12; // Update if you have more steps
 
 const StepTen = () => {
   const navigate = useNavigate();
@@ -14,7 +14,7 @@ const StepTen = () => {
      <>
       <StudentWelcomeNav />
     <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 py-12 px-6">
-      <div className="max-w-4xl mx-auto bg-white rounded-2xl shadow-2xl p-8 md:p-12">
+      <div className="max-w-6xl mx-auto bg-white rounded-2xl shadow-2xl p-8 md:p-12">
         {/* Progress Bar */}
         <div className="mb-10">
           <div className="flex justify-between items-center mb-3">

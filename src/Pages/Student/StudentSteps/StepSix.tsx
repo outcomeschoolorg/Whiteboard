@@ -2,15 +2,18 @@
 import { useNavigate } from 'react-router-dom';
 import slackLogo from '../../assets/slack-logo.svg'; // From previous step
 import zoomLogo from '../../assets/zoom-logo.svg';   // ← Add official Zoom logo here
+import StudentWelcomeNav from '../StudentWelcomeNav';
 
-const TOTAL_STEPS = 6; // Update if more steps
+const TOTAL_STEPS = 12; // Update if more steps
 
-const Step6 = () => {
+const StepSix = () => {
   const navigate = useNavigate();
   const currentStep = 6;
   const progressPercentage = (currentStep / TOTAL_STEPS) * 100;
 
   return (
+     <>
+      <StudentWelcomeNav />
     <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 py-12 px-6">
       <div className="max-w-4xl mx-auto bg-white rounded-2xl shadow-2xl p-8 md:p-12">
         {/* Progress Bar */}
@@ -103,7 +106,8 @@ const Step6 = () => {
         </div>
       </div>
     </div>
+    </>
   );
 };
 
-export default Step6;
+export default StepSix;

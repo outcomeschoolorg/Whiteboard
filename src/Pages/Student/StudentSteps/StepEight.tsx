@@ -1,15 +1,18 @@
 // src/pages/onboarding/Step8.tsx
 import { useNavigate } from 'react-router-dom';
 import figmaLogo from '../../assets/figma-logo.svg'; // ← Add official Figma logo here
+import StudentWelcomeNav from '../StudentWelcomeNav';
 
-const TOTAL_STEPS = 8; // Update if you have more steps
+const TOTAL_STEPS = 12; // Update if you have more steps
 
-const Step8 = () => {
+const StepEight = () => {
   const navigate = useNavigate();
   const currentStep = 8;
   const progressPercentage = (currentStep / TOTAL_STEPS) * 100;
 
   return (
+     <>
+      <StudentWelcomeNav />
     <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 py-12 px-6">
       <div className="max-w-4xl mx-auto bg-white rounded-2xl shadow-2xl p-8 md:p-12">
         {/* Progress Bar */}
@@ -106,7 +109,8 @@ const Step8 = () => {
         </div>
       </div>
     </div>
+    </>
   );
 };
 
-export default Step8;
+export default StepEight;
