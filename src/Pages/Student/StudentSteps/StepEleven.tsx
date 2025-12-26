@@ -1,6 +1,6 @@
 // src/pages/onboarding/Step11.tsx
-import { useNavigate } from 'react-router-dom';
-import vscodeLogo from '../../assets/vscode-logo.svg'; // ← Add official VS Code logo here
+import { Link, useNavigate } from 'react-router-dom';
+import vscodeLogo from '../../../assets/vscode.svg'; // ← Add official VS Code logo here
 import StudentWelcomeNav from '../StudentWelcomeNav';
 
 const TOTAL_STEPS = 12; // Update if you have more steps
@@ -31,69 +31,52 @@ const StepEleven = () => {
 
         {/* Step Title with VS Code Logo */}
         <div className="flex items-center justify-center gap-4 mb-8">
-          <img src={vscodeLogo} alt="Visual Studio Code Logo" className="w-12 h-12" />
           <h1 className="text-3xl md:text-4xl font-bold text-indigo-900">
             Step 11: Tools & Platforms — Visual Studio Code (VSCode)
           </h1>
         </div>
 
         <p className="text-lg md:text-xl text-gray-700 leading-relaxed mb-8 text-center">
-          <img src={vscodeLogo} alt="VS Code" className="inline-block w-8 h-8 mr-2 align-middle" />
           VSCode is a <strong className="text-indigo-700">professional-grade code editor</strong>.
         </p>
 
         {/* What Students Use It For */}
         <section className="mb-12 bg-indigo-50 p-8 rounded-xl">
           <h2 className="text-2xl font-bold text-indigo-900 mb-6 flex items-center gap-3">
-            <img src={vscodeLogo} alt="VS Code" className="w-8 h-8" />
             Students use it for:
           </h2>
           <ul className="space-y-6 text-lg text-gray-800">
             <li className="flex items-start gap-4">
-              <img src={vscodeLogo} alt="VS Code" className="w-6 h-6 mt-1 flex-shrink-0" />
+              <span className="text-2xl text-black">•</span>
               <span>Coding practice</span>
             </li>
             <li className="flex items-start gap-4">
-              <img src={vscodeLogo} alt="VS Code" className="w-6 h-6 mt-1 flex-shrink-0" />
+              <span className="text-2xl text-black">•</span>
               <span>Building real-world projects</span>
             </li>
             <li className="flex items-start gap-4">
-              <img src={vscodeLogo} alt="VS Code" className="w-6 h-6 mt-1 flex-shrink-0" />
+              <span className="text-2xl text-black">•</span>
               <span>Debugging and testing</span>
             </li>
             <li className="flex items-start gap-4">
-              <img src={vscodeLogo} alt="VS Code" className="w-6 h-6 mt-1 flex-shrink-0" />
+              <span className="text-2xl text-black">•</span>
               <span>GitHub integration</span>
             </li>
             <li className="flex items-start gap-4">
-              <img src={vscodeLogo} alt="VS Code" className="w-6 h-6 mt-1 flex-shrink-0" />
+              <span className="text-2xl text-black">•</span>
               <span>Collaboration with Live Share</span>
             </li>
           </ul>
-          <p className="mt-8 text-lg text-gray-700 font-medium text-center">
-            This tool mirrors industry workflows and prepares students for real developer environments.
+          <p className="mt-8 text-lg text-gray-700 font-medium text-center mb-5">
+This tool mirrors industry workflows.
           </p>
+          <Link to='https://www.youtube.com/watch?v=B-s71n0dHUk'
+            className="text hover:underline text-lg font-medium inline-flex items-center gap-2">
+           Learn Visual Studio Code in 7min (Official Beginner Tutorial)
+          </Link>
         </section>
 
-        {/* Learn VS Code Link */}
-        <section className="mb-12 text-center">
-          <h3 className="text-2xl font-bold text-gray-800 mb-6 flex justify-center items-center gap-3">
-            <img src={vscodeLogo} alt="VS Code" className="w-8 h-8" />
-            Learn Visual Studio Code in 7min (Official Beginner Tutorial)
-          </h3>
-          <a
-            href="https://code.visualstudio.com/docs/getstarted/introvideos" // Official VS Code intro videos
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-indigo-600 hover:underline text-lg font-medium inline-flex items-center gap-2"
-          >
-            Watch the official VS Code beginner tutorials →
-            <img src={vscodeLogo} alt="VS Code" className="w-6 h-6" />
-          </a>
-          <p className="mt-4 text-gray-600">
-            Or try this 7-minute quick start: <a href="https://www.youtube.com/watch?v=VqCgcpAypFQ" target="_blank" className="text-indigo-600 hover:underline">Visual Studio Code Tutorial for Beginners</a>
-          </p>
-        </section>
+     
 
         {/* Navigation Buttons */}
         <div className="flex flex-col sm:flex-row justify-between gap-6 mt-12">

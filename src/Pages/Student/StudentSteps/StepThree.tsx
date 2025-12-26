@@ -14,7 +14,7 @@ const StepThree = () => {
      <>
     <StudentWelcomeNav />
     <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 py-12 px-6">
-      <div className="max-w-4xl mx-auto bg-white rounded-2xl shadow-2xl p-8 md:p-12">
+      <div className="max-w-6xl mx-auto bg-white rounded-2xl shadow-2xl p-8 md:p-12">
         {/* Progress Bar */}
         <div className="mb-10">
           <div className="flex justify-between items-center mb-3">
@@ -69,14 +69,14 @@ const StepThree = () => {
         <div className="flex flex-col sm:flex-row justify-between gap-6 mt-12">
           <button
             onClick={handleBack}
-            className="px-8 py-4 bg-gray-600 text-white font-medium text-lg rounded-lg hover:bg-gray-700 transition flex-1"
+            className="px-14 py-4 bg-gray-600 text-white font-medium text-lg rounded-lg  transition "
           >
             Back
           </button>
 
           <button
             onClick={handleNext}
-            className="px-8 py-4 bg-indigo-600 text-white font-bold text-xl uppercase rounded-lg shadow-lg hover:bg-indigo-700 transition flex-1"
+            className="px-14 py-4 color text-white font-bold text-xl uppercase rounded-lg shadow-lg transition "
           >
             Next
           </button>

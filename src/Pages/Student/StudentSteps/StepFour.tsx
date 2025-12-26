@@ -4,7 +4,7 @@ import StudentWelcomeNav from '../StudentWelcomeNav';
 
 const TOTAL_STEPS = 12;
 
-const Step4 = () => {
+const StepFour = () => {
   const navigate = useNavigate();
   const currentStep = 4;
   const progressPercentage = (currentStep / TOTAL_STEPS) * 100;
@@ -46,8 +46,10 @@ const Step4 = () => {
               "Communicate clearly if issues arise"
             ].map((item) => (
               <div key={item} className="flex items-center gap-4 bg-purple-50 p-4 rounded-lg border border-purple-100">
-                <span className="text-2xl">Check</span>
-                <p className="text-lg text-gray-800">{item}</p>
+                <div className="flex items-start gap-3">
+  <span className="text-2xl ">•</span>
+  <p className="text-lg text-gray-800 mt-1">{item}</p>
+</div>
               </div>
             ))}
           </div>
@@ -59,9 +61,9 @@ const Step4 = () => {
           <p className="text-lg text-gray-700">
             If you cannot attend a class:
           </p>
-          <p className="mt-3 text-lg font-medium text-indigo-800">
-            Notify your team and Outcome School staff as early as possible
-          </p>
+         <p className="mt-3 text-lg font-medium text-indigo-800 pl-6 relative before:content-['•'] before:absolute before:left-0 before:text-indigo-800 before:text-2xl before:leading-none before:-translate-y-0.5">
+  Notify your team and Outcome School staff as early as possible
+</p>
         </section>
 
         {/* Withdrawal */}
@@ -71,6 +73,7 @@ const Step4 = () => {
             If you need to withdraw:
           </p>
           <p className="mt-3 text-lg font-medium text-pink-800">
+            <span className="text-2xl mx-3 ">•</span>
             Inform Outcome School promptly so another student can take your place
           </p>
         </section>
@@ -97,13 +100,13 @@ const Step4 = () => {
         <div className="flex flex-col sm:flex-row justify-between gap-6 mt-12">
           <button
             onClick={() => navigate('/onboarding/step-three')}
-            className="px-8 py-4 bg-gray-600 text-white font-medium text-lg rounded-lg hover:bg-gray-700 transition flex-1"
+            className="px-12 py-4 bg-gray-600 text-white font-medium text-lg rounded-lg hover:bg-gray-700 transition "
           >
             Back
           </button>
           <button
             onClick={() => navigate('/onboarding/step-five')} // or final page
-            className="px-8 py-4 bg-indigo-600 text-white font-bold text-xl uppercase rounded-lg shadow-lg hover:bg-indigo-700 transition flex-1"
+            className="px-12 py-4 color text-white font-bold text-xl uppercase rounded-lg shadow-lg transition "
           >
             Next
           </button>
@@ -114,4 +117,4 @@ const Step4 = () => {
   );
 };
 
-export default Step4;
+export default StepFour;

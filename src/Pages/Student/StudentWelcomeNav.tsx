@@ -27,7 +27,7 @@ const StudentWelcomeNav: React.FC = () => {
         <div className="hidden md:flex space-x-6  items-center relative">
         
           
-          <p onClick={LogOut} className="bg-[#5126BF] cursor-pointer rounded-[5px] px-[13px] py-[10px] text-[14px] font-semibold text-white">
+          <p onClick={LogOut} className="color cursor-pointer rounded-[5px] px-[13px] py-[10px] text-[14px] font-semibold text-white">
             Logout
           </p>  
 

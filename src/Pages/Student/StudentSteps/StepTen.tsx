@@ -1,6 +1,5 @@
 // src/pages/onboarding/Step10.tsx
-import { useNavigate } from 'react-router-dom';
-import googleLogo from '../../assets/google-logo.svg'; // Reuse the same Google logo from Step 7
+import { Link, useNavigate } from 'react-router-dom';
 import StudentWelcomeNav from '../StudentWelcomeNav';
 
 const TOTAL_STEPS = 12; // Update if you have more steps
@@ -31,79 +30,60 @@ const StepTen = () => {
 
         {/* Step Title with Google Logo */}
         <div className="flex items-center justify-center gap-4 mb-8">
-          <img src={googleLogo} alt="Google Logo" className="w-12 h-12" />
           <h1 className="text-3xl md:text-4xl font-bold text-indigo-900">
             Step 10: Tools & Platforms — Google Colab (Data & AI Students)
           </h1>
         </div>
 
         <p className="text-lg md:text-xl text-gray-700 leading-relaxed mb-8 text-center">
-          <img src={googleLogo} alt="Google" className="inline-block w-8 h-8 mr-2 align-middle" />
           Google Colab allows students to work in the cloud with powerful computing resources.
         </p>
 
         {/* What Students Can Do */}
         <section className="mb-12 bg-indigo-50 p-8 rounded-xl">
           <h2 className="text-2xl font-bold text-indigo-900 mb-6 flex items-center gap-3">
-            <img src={googleLogo} alt="Google" className="w-8 h-8" />
             Students use Google Colab to:
           </h2>
           <ul className="space-y-6 text-lg text-gray-800">
             <li className="flex items-start gap-4">
-              <img src={googleLogo} alt="Google" className="w-6 h-6 mt-1 flex-shrink-0" />
+              <span className="text-2xl text-black">•</span>
               <span>Write and run Python in the cloud</span>
             </li>
             <li className="flex items-start gap-4">
-              <img src={googleLogo} alt="Google" className="w-6 h-6 mt-1 flex-shrink-0" />
+              <span className="text-2xl text-black">•</span>
               <span>Build data science and machine learning projects</span>
             </li>
             <li className="flex items-start gap-4">
-              <img src={googleLogo} alt="Google" className="w-6 h-6 mt-1 flex-shrink-0" />
+              <span className="text-2xl text-black">•</span>
               <span>Collaborate in real time with teammates</span>
             </li>
             <li className="flex items-start gap-4">
-              <img src={googleLogo} alt="Google" className="w-6 h-6 mt-1 flex-shrink-0" />
+              <span className="text-2xl text-black">•</span>
               <span>Visualize data and results with charts and plots</span>
             </li>
           </ul>
-          <p className="mt-8 text-lg text-gray-700 font-medium text-center">
-            Students also learn how to present notebooks professionally for interviews and job applications.
+          <p className="mt-8 text-lg text-gray-700 font-medium mb-5">
+Students also learn how to present notebooks professionally for interviews.
           </p>
-        </section>
-
-        {/* Get Started Link */}
-        <section className="mb-12 text-center">
-          <h3 className="text-2xl font-bold text-gray-800 mb-6 flex justify-center items-center gap-3">
-            <img src={googleLogo} alt="Google" className="w-8 h-8" />
-            Get started with Google Colaboratory (Coding TensorFlow)
-          </h3>
-          <a
-            href="https://colab.research.google.com/" // Official Colab link
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-indigo-600 hover:underline text-lg font-medium inline-flex items-center gap-2"
-          >
-            Open Google Colab →
-            <img src={googleLogo} alt="Google" className="w-6 h-6" />
-          </a>
-          <p className="mt-4 text-gray-600">
-            Or watch a beginner tutorial: <a href="https://www.youtube.com/watch?v=some-video-id" target="_blank" className="text-indigo-600 hover:underline">Coding TensorFlow with Colab</a>
-          </p>
+            <Link to='https://www.youtube.com/watch?v=inN8seMm7UI'
+            className="text hover:underline text-lg font-medium inline-flex items-center gap-2">
+           Get started with Google Colaboratory (Coding TensorFlow)
+          </Link>
         </section>
 
         {/* Navigation Buttons */}
         <div className="flex flex-col sm:flex-row justify-between gap-6 mt-12">
           <button
-            onClick={() => navigate('/onboarding/step8')} // Adjust to previous step
-            className="px-8 py-4 bg-gray-600 text-white font-medium text-lg rounded-lg hover:bg-gray-700 transition flex-1"
+            onClick={() => navigate('/onboarding/step-nine')} // Adjust to previous step
+            className="px-12 py-4 bg-gray-600 text-white font-medium text-lg rounded-lg transition"
           >
             Back
           </button>
           <button
-            onClick={() => navigate('/onboarding/complete')} // or your final page
-            className="px-8 py-4 bg-indigo-600 text-white font-bold text-xl uppercase rounded-lg shadow-lg hover:bg-indigo-700 transition flex-1"
+            onClick={() => navigate('/onboarding/step-eleven')} // or your final page
+            className="px-12 py-4 color text-white font-bold text-xl uppercase rounded-lg shadow-lg transition"
           >
-            Finish Onboarding
+            Next
           </button>
         </div>
       </div>

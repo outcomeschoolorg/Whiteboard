@@ -1,8 +1,13 @@
 import { Link } from "react-router-dom"
 import StudentWelcomeNav from "../StudentWelcomeNav"
 
-
+const TOTAL_STEPS = 12;
 const StepOne = () => {
+
+
+  const currentStep = 1; // This is Step 2
+
+  const progressPercentage = (currentStep / TOTAL_STEPS) * 100;
   return (
     <>
 
@@ -10,17 +15,30 @@ const StepOne = () => {
 
       <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 py-12 px-6">
       <div className="max-w-6xl mx-auto bg-white rounded-2xl shadow-2xl p-8 md:p-12">
+         <div className="mb-10">
+          <div className="flex justify-between items-center mb-3">
+            <span className="text-sm font-medium text-gray-600">
+              Step {currentStep} of {TOTAL_STEPS}
+            </span>
+            <span className="text-sm font-medium text-indigo-600">
+              {Math.round(progressPercentage)}%
+            </span>
+          </div>
+          <div className="w-full bg-gray-200 rounded-full h-3">
+            <div
+              className="bg-indigo-600 h-3 rounded-full transition-all duration-500"
+              style={{ width: `${progressPercentage}%` }}
+            ></div>
+          </div>
+        </div>
         {/* Header */}
-        <h1 className="text-4xl md:text-5xl font-extrabold text-center text-indigo-900 mb-8">
+        <h1 className="text-3xl md:text-4xl font-extrabold text-center text-indigo-900 mb-8">
           Step 1: Start Student Onboarding (Welcome) 
         </h1>
 
-        {/* Main Welcome Message */}
-        <h2 className="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-6">
-          Welcome to Outcome School.
-        </h2>
+    
 
-        <p className="text-lg md:text-xl text-gray-700 leading-relaxed mb-8 text-center">
+        <p className="text-lg md:text-xl text-gray-700 leading-relaxed mb-8 ">
           Outcome School is more than an online learning platform — it is a movement dedicated to equipping underrepresented young people of color with life-changing technical and entrepreneurial skills.
         </p>
 
