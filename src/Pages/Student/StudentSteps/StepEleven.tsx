@@ -66,7 +66,7 @@ const StepEleven = () => {
               <span>Collaboration with Live Share</span>
             </li>
           </ul>
-          <p className="mt-8 text-lg text-gray-700 font-medium text-center mb-5">
+          <p className="mt-8 text-lg text-gray-700 font-medium mb-5">
 This tool mirrors industry workflows.
           </p>
           <Link to='https://www.youtube.com/watch?v=B-s71n0dHUk'

@@ -84,8 +84,7 @@ const StepTwelve = () => {
         {/* Example Workflow */}
         <section className="mb-12">
           <h2 className="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-3">
-            {/* <img src={githubLogo} alt="GitHub" className="w-8 h-8" /> */}
-                        <i className="fa-brands fa-github"></i>
+            
             Example Workflow
           </h2>
           <ol className="list-decimal list-inside space-y-4 text-lg text-gray-800 ml-6">
@@ -100,33 +99,28 @@ const StepTwelve = () => {
         </section>
 
         {/* What is GitHub? */}
-        <section className="mb-12 text-center">
-          <h3 className="text-2xl font-bold text-gray-800 mb-6 flex justify-center items-center gap-3">
-            {/* <img src={githubLogo} alt="GitHub" className="w-8 h-8" /> */}
-                        <i className="fa-brands fa-github"></i>
-            What is GitHub?
-          </h3>
+        <section className="mb-12 ">
+          
           <a
             href="https://docs.github.com/en/get-started/start-your-journey"
             target="_blank"
             rel="noopener noreferrer"
             className="text-indigo-600 hover:underline text-lg font-medium inline-flex items-center gap-2"
           >
-            Official GitHub Getting Started Guide →
+           What is GitHub?
                         <i className="fa-brands fa-github"></i>
-            {/* <img src={githubLogo} alt="GitHub" className="w-6 h-6" /> */}
           </a>
         </section>
 
         {/* Why This Matters */}
-        <section className="mb-12 bg-indigo-50 p-8 rounded-xl text-center">
+        <section className="mb-12 bg-indigo-50 p-8 rounded-xl">
           <h2 className="text-2xl font-bold text-indigo-900 mb-6">
             Why This Matters
           </h2>
           <p className="text-lg text-gray-700 leading-relaxed mb-6">
             This onboarding process is designed to:
           </p>
-          <ul className="list-disc list-inside space-y-4 text-lg text-gray-800 mx-auto max-w-2xl">
+          <ul className="list-disc list-inside space-y-4 text-lg text-gray-800 mx-auto ">
             <li>Prepare students for real careers, not just classes</li>
             <li>Teach industry-standard tools from day one</li>
             <li>Build confidence, structure, and accountability</li>
