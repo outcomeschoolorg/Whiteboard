@@ -1,6 +1,5 @@
 // src/pages/onboarding/Step11.tsx
 import { Link, useNavigate } from 'react-router-dom';
-import vscodeLogo from '../../../assets/vscode.svg'; // ← Add official VS Code logo here
 import StudentWelcomeNav from '../StudentWelcomeNav';
 
 const TOTAL_STEPS = 12; // Update if you have more steps
@@ -81,16 +80,16 @@ This tool mirrors industry workflows.
         {/* Navigation Buttons */}
         <div className="flex flex-col sm:flex-row justify-between gap-6 mt-12">
           <button
-            onClick={() => navigate('/onboarding/step9')} // Adjust to previous step
-            className="px-8 py-4 bg-gray-600 text-white font-medium text-lg rounded-lg hover:bg-gray-700 transition flex-1"
+            onClick={() => navigate('/onboarding/step-ten')} // Adjust to previous step
+            className="px-12 py-4 bg-gray-600 text-white font-medium text-lg rounded-lg transition"
           >
             Back
           </button>
           <button
-            onClick={() => navigate('/onboarding/complete')} // or your final page
-            className="px-8 py-4 bg-indigo-600 text-white font-bold text-xl uppercase rounded-lg shadow-lg hover:bg-indigo-700 transition flex-1"
+            onClick={() => navigate('/onboarding/step-twelve')} 
+            className="px-12 py-4 color text-white font-bold text-xl rounded-lg shadow-lg  transition"
           >
-            Finish Onboarding
+            Next
           </button>
         </div>
       </div>
