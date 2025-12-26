@@ -88,21 +88,21 @@ const App = () => {
         <Route path="home" element={<StudentHome />} />
         <Route path="video" element={<StudentVideo />} />
 
+
+        <Route path="step-one" element={<StepOne />} />
+        <Route path="step-two" element={<StepTwo />} />
+        <Route path="step-three" element={<StepThree />} />
+        <Route path="step-four" element={<StepFour />} />
+        <Route path="step-five" element={<StepFive />} />
+        <Route path="step-six" element={<StepSix />} />
+        <Route path="step-seven" element={<StepSeven />} />
+        <Route path="step-eight" element={<StepEight />} />
+        <Route path="step-nine" element={<StepNine />} />
+        <Route path="step-ten" element={<StepTen />} />
+        <Route path="step-eleven" element={<StepEleven />} />
+        <Route path="step-twelve" element={<StepTwelve />} />
+
         </Route>
-
-        <Route path="onboarding/step-one" element={<StepOne />} />
-        <Route path="onboarding/step-two" element={<StepTwo />} />
-        <Route path="onboarding/step-three" element={<StepThree />} />
-        <Route path="onboarding/step-four" element={<StepFour />} />
-        <Route path="onboarding/step-five" element={<StepFive />} />
-        <Route path="onboarding/step-six" element={<StepSix />} />
-        <Route path="onboarding/step-seven" element={<StepSeven />} />
-        <Route path="onboarding/step-eight" element={<StepEight />} />
-        <Route path="onboarding/step-nine" element={<StepNine />} />
-        <Route path="onboarding/step-ten" element={<StepTen />} />
-        <Route path="onboarding/step-eleven" element={<StepEleven />} />
-        <Route path="onboarding/step-twelve" element={<StepTwelve />} />
-
 
 
 

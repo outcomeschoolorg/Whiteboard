@@ -11,11 +11,11 @@ const StepTwo = () => {
   const progressPercentage = (currentStep / TOTAL_STEPS) * 100;
 
   const handleBack = () => {
-    navigate('/onboarding/step-one'); // or '/onboarding/welcome' if Step 1 is welcome
+    navigate('/student/step-one'); // or '/onboarding/welcome' if Step 1 is welcome
   };
 
   const handleNext = () => {
-    navigate('/onboarding/step-three'); // Adjust to your next step path
+    navigate('/student/step-three'); // Adjust to your next step path
   };
 
   return (

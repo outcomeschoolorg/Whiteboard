@@ -74,13 +74,13 @@ Students also learn how to present notebooks professionally for interviews.
         {/* Navigation Buttons */}
         <div className="flex flex-col sm:flex-row justify-between gap-6 mt-12">
           <button
-            onClick={() => navigate('/onboarding/step-nine')} // Adjust to previous step
+            onClick={() => navigate('/student/step-nine')} // Adjust to previous step
             className="px-12 py-4 bg-gray-600 text-white font-medium text-lg rounded-lg transition"
           >
             Back
           </button>
           <button
-            onClick={() => navigate('/onboarding/step-eleven')} // or your final page
+            onClick={() => navigate('/student/step-eleven')} // or your final page
             className="px-12 py-4 color text-white font-bold text-xl uppercase rounded-lg shadow-lg transition"
           >
             Next

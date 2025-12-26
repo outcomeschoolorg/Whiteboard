@@ -7,8 +7,8 @@ const StepThree = () => {
   const currentStep = 3;
   const progressPercentage = (currentStep / TOTAL_STEPS) * 100;
 
-  const handleBack = () => navigate('/onboarding/step-two');
-  const handleNext = () => navigate('/onboarding/step-four');
+  const handleBack = () => navigate('/student/step-two');
+  const handleNext = () => navigate('/student/step-four');
 
   return (
      <>

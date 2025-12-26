@@ -77,13 +77,13 @@ const StepSix = () => {
         {/* Navigation Buttons */}
         <div className="flex flex-col sm:flex-row justify-between gap-6 mt-12">
           <button
-            onClick={() => navigate('/onboarding/step-five')}
+            onClick={() => navigate('/student/step-five')}
             className="px-8 py-4 bg-gray-600 text-white font-medium text-lg rounded-lg transition"
           >
             Back
           </button>
           <button
-            onClick={() => navigate('/onboarding/step-seven')} 
+            onClick={() => navigate('/student/step-seven')} 
             className="px-8 py-4 color text-white font-bold text-xl rounded-lg shadow-lg hover:bg-indigo-700 transition"
           >
             Next

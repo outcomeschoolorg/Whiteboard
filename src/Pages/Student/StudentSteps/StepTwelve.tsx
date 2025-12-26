@@ -32,50 +32,40 @@ const StepTwelve = () => {
 
         {/* Step Title with GitHub Logo */}
         <div className="flex items-center justify-center gap-4 mb-8">
-            <i className="fa-brands fa-github"></i>
-          {/* <img src={githubLogo} alt="GitHub Logo" className="w-12 h-12" /> */}
           <h1 className="text-3xl md:text-4xl font-bold text-indigo-900">
             Step 12: Tools & Platforms — GitHub
           </h1>
         </div>
 
         <p className="text-lg md:text-xl text-gray-700 leading-relaxed mb-8 text-center">
-            <i className="fa-brands fa-github"></i>
-          {/* <img src={githubLogo} alt="GitHub" className="inline-block w-8 h-8 mr-2 align-middle" /> */}
+            
           GitHub teaches <strong className="text-indigo-700">real-world engineering practices</strong>.
         </p>
 
         {/* What Students Will Do */}
         <section className="mb-12 bg-indigo-50 p-8 rounded-xl">
           <h2 className="text-2xl font-bold text-indigo-900 mb-6 flex items-center gap-3">
-            {/* <img src={githubLogo} alt="GitHub" className="w-8 h-8" /> */}
-            <i className="fa-brands fa-github"></i>
             Students will:
           </h2>
           <ul className="space-y-6 text-lg text-gray-800">
             <li className="flex items-start gap-4">
-            <i className="fa-brands fa-github"></i>
-              {/* <img src={githubLogo} alt="GitHub" className="w-6 h-6 mt-1 flex-shrink-0" /> */}
+              <span className="text-2xl text-black">•</span>
               <span>Host projects publicly or privately</span>
             </li>
             <li className="flex items-start gap-4">
-                            <i className="fa-brands fa-github"></i>
-              {/* <img src={githubLogo} alt="GitHub" className="w-6 h-6 mt-1 flex-shrink-0" /> */}
+              <span className="text-2xl text-black">•</span>
               <span>Collaborate using branches and pull requests</span>
             </li>
             <li className="flex items-start gap-4">
-                            <i className="fa-brands fa-github"></i>
-              {/* <img src={githubLogo} alt="GitHub" className="w-6 h-6 mt-1 flex-shrink-0" /> */}
+              <span className="text-2xl text-black">•</span>
               <span>Track changes with version control</span>
             </li>
             <li className="flex items-start gap-4">
-                            <i className="fa-brands fa-github"></i>
-              {/* <img src={githubLogo} alt="GitHub" className="w-6 h-6 mt-1 flex-shrink-0" /> */}
+              <span className="text-2xl text-black">•</span>
               <span>Write professional READMEs and documentation</span>
             </li>
             <li className="flex items-start gap-4">
-                            <i className="fa-brands fa-github"></i>
-              {/* <img src={githubLogo} alt="GitHub" className="w-6 h-6 mt-1 flex-shrink-0" /> */}
+              <span className="text-2xl text-black">•</span>
               <span>Build a public portfolio for employers to see</span>
             </li>
           </ul>
@@ -102,7 +92,7 @@ const StepTwelve = () => {
         <section className="mb-12 ">
           
           <a
-            href="https://docs.github.com/en/get-started/start-your-journey"
+            href="https://www.youtube.com/watch?v=pBy1zgt0XPc"
             target="_blank"
             rel="noopener noreferrer"
             className="text-indigo-600 hover:underline text-lg font-medium inline-flex items-center gap-2"
@@ -131,14 +121,14 @@ const StepTwelve = () => {
         {/* Navigation Buttons */}
         <div className="flex flex-col sm:flex-row justify-between gap-6 mt-12">
           <button
-            onClick={() => navigate('/onboarding/step10')} // Adjust to previous step
-            className="px-8 py-4 bg-gray-600 text-white font-medium text-lg rounded-lg hover:bg-gray-700 transition flex-1"
+            onClick={() => navigate('/student/step-eleven')} 
+            className="px-12 py-4 bg-gray-700 text-white font-medium text-lg rounded-lg transition "
           >
             Back
           </button>
           <button
-            onClick={() => navigate('/onboarding/complete')} // or your final page
-            className="px-8 py-4 bg-indigo-600 text-white font-bold text-xl uppercase rounded-lg shadow-lg hover:bg-indigo-700 transition flex-1"
+            // onClick={() => navigate('/onboarding/step')} 
+            className="px-12 py-4 color text-white font-bold text-xl rounded-lg shadow-lg transition "
           >
             Finish Onboarding
           </button>

@@ -99,13 +99,13 @@ const StepFour = () => {
         {/* Navigation */}
         <div className="flex flex-col sm:flex-row justify-between gap-6 mt-12">
           <button
-            onClick={() => navigate('/onboarding/step-three')}
+            onClick={() => navigate('/student/step-three')}
             className="px-12 py-4 bg-gray-600 text-white font-medium text-lg rounded-lg hover:bg-gray-700 transition "
           >
             Back
           </button>
           <button
-            onClick={() => navigate('/onboarding/step-five')} // or final page
+            onClick={() => navigate('/student/step-five')} // or final page
             className="px-12 py-4 color text-white font-bold text-xl uppercase rounded-lg shadow-lg transition "
           >
             Next

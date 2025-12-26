@@ -77,13 +77,13 @@ const StepNine = () => {
         {/* Navigation Buttons */}
         <div className="flex flex-col sm:flex-row justify-between gap-6 mt-12">
           <button
-            onClick={() => navigate('/onboarding/step-eight')} // Adjust to previous step
+            onClick={() => navigate('/student/step-eight')} // Adjust to previous step
             className="px-12 py-4 bg-gray-600 text-white font-medium text-lg rounded-lg hover:bg-gray-700 transition"
           >
             Back
           </button>
           <button
-            onClick={() => navigate('/onboarding/step-ten')} // or your final page
+            onClick={() => navigate('/student/step-ten')} // or your final page
             className="px-12 py-4 color text-white font-bold text-xl  rounded-lg shadow-lg transition "
           >
             Next

@@ -88,7 +88,7 @@ const StepOne = () => {
 
         {/* Next Button */}
         <div className="text-center mt-12">
-          <Link to="/onboarding/step-two"> {/* Adjust to your next step path */}
+          <Link to="/student/step-two"> {/* Adjust to your next step path */}
             <button className="px-10 py-4 bg-indigo-600 text-white font-bold text-xl uppercase rounded-lg shadow-xl hover:bg-indigo-700 transition">
               Next Step
             </button>
