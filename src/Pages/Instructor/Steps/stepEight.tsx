@@ -63,7 +63,7 @@ export const stepEight = {
                     <li className="">Possibility to send files via meeting chat.</li>
                     <li className=""> Breakout rooms enabled. How to setup breakout rooms Click the links below to watch a video and read an important article.</li>
 
-                   {/* <li > <Link to="https://www.youtube.com/watch?v=GDKJM6JhyUY" className="hover:underline text-blue-800">Using Breakout Rooms During a Meeting. </Link></li>  */}
+                   
                    <li className="mb-4">Using Breakout Rooms During a Meeting
   <iframe
     

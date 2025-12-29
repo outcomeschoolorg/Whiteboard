@@ -79,7 +79,7 @@ const App = () => {
           <Route path="management" element={<AdminManagement />} />
           <Route path="admin-students" element={<AdminStudents />} />
           <Route path="admin-instructors" element={<AdminInstructors />} />
-          <Route path="admin-volunteers" element={<AdminVolunteer />} />
+          <Route path="volunteers" element={<AdminVolunteer />} />
         </Route>
 
 

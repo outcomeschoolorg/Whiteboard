@@ -1,5 +1,5 @@
 // src/pages/onboarding/Step10.tsx
-import { Link, useNavigate } from 'react-router-dom';
+import {  useNavigate } from 'react-router-dom';
 import StudentWelcomeNav from '../StudentWelcomeNav';
 
 const TOTAL_STEPS = 12; // Update if you have more steps
@@ -65,10 +65,19 @@ const StepTen = () => {
           <p className="mt-8 text-lg text-gray-700 font-medium mb-5">
 Students also learn how to present notebooks professionally for interviews.
           </p>
-            <Link to='https://www.youtube.com/watch?v=inN8seMm7UI'
-            className="text hover:underline text-lg font-medium inline-flex items-center gap-2">
-           Get started with Google Colaboratory (Coding TensorFlow)
-          </Link>
+          <p className="mt-8 text-lg text-gray-700 font-medium mb-5">
+          Get started with Google Colaboratory (Coding TensorFlow)
+          </p>
+          <iframe
+    height="315"
+    className="rounded-lg my-5 w-full"
+    src="https://www.youtube.com/embed/inN8seMm7UI"
+    title=" Joining a Zoom Meeting"
+    frameBorder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowFullScreen
+  ></iframe>
+           
         </section>
 
         {/* Navigation Buttons */}

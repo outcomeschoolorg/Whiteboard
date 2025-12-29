@@ -1,5 +1,5 @@
 // src/pages/onboarding/Step9.tsx
-import { Link, useNavigate } from 'react-router-dom';
+import {  useNavigate } from 'react-router-dom';
 import StudentWelcomeNav from '../StudentWelcomeNav';
 
 const TOTAL_STEPS = 12; // Update if you have more steps
@@ -63,13 +63,20 @@ const StepNine = () => {
             </li>
           </ul>
           <p className="mt-8 text-lg text-gray-700 font-medium  mb-5">
-            It supports rapid experimentation and creativity.
+            It supports rapid experimentation and creativity. <br/> <br/>
+          Justin H9 16x9
           </p>
-          <Link to='https://www.youtube.com/watch?v=itAfQPoNl2I'
-            className="text-indigo-600 hover:underline text-lg font-medium inline-flex items-center gap-2"
-          >
-           Justin H9 16x9
-          </Link>
+          <iframe
+    height="315"
+    className="rounded-lg my-5 w-full"
+    src="https://www.youtube.com/embed/itAfQPoNl2I"
+    title=" Joining a Zoom Meeting"
+    frameBorder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowFullScreen
+  ></iframe>
+          
+          
         </section>
 
        

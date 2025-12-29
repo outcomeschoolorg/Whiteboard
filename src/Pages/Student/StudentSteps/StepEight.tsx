@@ -1,5 +1,5 @@
 // src/pages/onboarding/Step8.tsx
-import { Link, useNavigate } from 'react-router-dom';
+import {  useNavigate } from 'react-router-dom';
 import StudentWelcomeNav from '../StudentWelcomeNav';
 
 const TOTAL_STEPS = 12; // Update if you have more steps
@@ -67,13 +67,19 @@ const StepEight = () => {
             </li>
           </ul>
           <p className="mt-8 text-lg text-gray-700 font-medium mb-5 ">
-            Figma projects also become part of your professional portfolio.
+            Figma projects also become part of your professional portfolio. <br/> <br/>
+          What's Figma? [2019]
           </p>
-          <Link to='https://www.youtube.com/watch?v=Cx2dkpBxst8'
-            className="text-indigo-600 hover:underline text-lg font-medium inline-flex items-center gap-2"
-          >
-           What's Figma? [2019]
-          </Link>
+          <iframe
+    height="315"
+    className="rounded-lg my-5 w-full"
+    src="https://www.youtube.com/embed/Cx2dkpBxst8"
+    title=" Joining a Zoom Meeting"
+    frameBorder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowFullScreen
+  ></iframe>
+          
         </section>
 
         {/* Navigation Buttons */}

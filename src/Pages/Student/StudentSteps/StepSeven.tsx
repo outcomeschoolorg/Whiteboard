@@ -1,5 +1,5 @@
 // src/pages/onboarding/Step7.tsx
-import { Link, useNavigate } from 'react-router-dom';
+import {  useNavigate } from 'react-router-dom';
 import StudentWelcomeNav from '../StudentWelcomeNav';
 
 const TOTAL_STEPS = 12; // Update if you have more steps
@@ -69,9 +69,19 @@ const StepSeven = () => {
           <p className="mt-8 text-lg text-gray-700 font-medium mb-5">
             It ensures everything is organized, transparent, and accessible.
           </p>
-           <Link to="https://www.youtube.com/watch?v=AslCn9cZ75w" className="mt-6 text-center text-lg text hover:underline font-medium">
+          <p className="mt-8 text-lg text-gray-700 font-medium mb-5">
               How to use a class code to join a Google Classroom class
-            </Link>
+             </p>
+             <iframe
+    height="315"
+    className="rounded-lg my-5 w-full"
+    src="https://www.youtube.com/embed/AslCn9cZ75w"
+    title=" Joining a Zoom Meeting"
+    frameBorder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowFullScreen
+  ></iframe>
+           
         </section>
 
        

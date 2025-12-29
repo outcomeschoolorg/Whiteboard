@@ -1,5 +1,5 @@
 // src/pages/onboarding/Step5.tsx
-import { Link, useNavigate } from 'react-router-dom';
+import {  useNavigate } from 'react-router-dom';
 import slackLogo from '../../../assets/slack-svgrepo-com.svg'
 import StudentWelcomeNav from '../StudentWelcomeNav';
 
@@ -94,14 +94,25 @@ const StepFive = () => {
         </section>
 
         {/* Quick Start Guide */}
-        <section className="mb-12 text-center">
+        <section className="mb-12 ">
           <h3 className="text-2xl font-bold text-gray-800 mb-4 flex justify-center items-center gap-3">
-            {/* <img src={slackLogo} alt="Slack" className="w-8 h-8" /> */}
             How to use Slack | Your quick start guide | Slack 101
           </h3>
-          <Link to="https://www.youtube.com/watch?v=FTuOS8E1LZk" className='hover:underline text-lg font-medium text'>
+          <p className="mt-6 text-lg text-gray-700 font-medium">
             Click here for Slack's official beginner guide →
-          </Link>
+            </p>
+              <iframe
+    
+    height="315"
+    className="rounded-lg my-5 w-full"
+    src="https://www.youtube.com/embed/FTuOS8E1LZk"
+    title="Slack's official beginner guide"
+    frameBorder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowFullScreen
+  ></iframe>
+
+         
         </section>
 
         {/* Navigation Buttons */}
