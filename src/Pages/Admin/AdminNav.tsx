@@ -44,16 +44,7 @@ const AdminNav: React.FC<AdminNavProps> = ({ user }) => {
 
         {/* Desktop Menu */}
         <div className="hidden md:flex items-center space-x-8">
-          {/* <Link to="/admin/management" className="hover:text-gray-300 transition">
-            Management
-          </Link> */}
-          {/* <Link to="/admin/admin-blog" className="hover:text-gray-300 transition">
-            Blog
-          </Link>
-          <Link to="/admin/admin-event" className="hover:text-gray-300 transition">
-            Event
-          </Link> */}
-
+          
            <div className="relative">
             <button
               onClick={() => toggleDropdown("resources")}
@@ -91,6 +82,9 @@ const AdminNav: React.FC<AdminNavProps> = ({ user }) => {
                 <Link to="/admin/management" className="block px-4 py-2 hover:bg-gray-200">
                   Management
                 </Link>
+                <Link to="/admin/volunteers" className="block px-4 py-2 hover:bg-gray-200">
+                  Volunteers
+                </Link>
               </div>
             )}
           </div>
@@ -118,16 +112,7 @@ const AdminNav: React.FC<AdminNavProps> = ({ user }) => {
       {/* Mobile Menu */}
       {isOpen && (
         <div className="md:hidden bg-gray-800 border-t border-gray-700">
-          {/* <Link to="/admin/management" className="block px-6 py-4 hover:bg-gray-700" onClick={() => setIsOpen(false)}>
-            Management
-          </Link> */}
-          {/* <Link to="/admin/admin-blog" className="block px-6 py-4 hover:bg-gray-700" onClick={() => setIsOpen(false)}>
-            Blog
-          </Link>
-          <Link to="/admin/admin-event" className="block px-6 py-4 hover:bg-gray-700" onClick={() => setIsOpen(false)}>
-            Event
-          </Link> */}
-
+         
           <div className="relative">
             <button
               onClick={() => toggleDropdown("resources")}
@@ -165,6 +150,9 @@ const AdminNav: React.FC<AdminNavProps> = ({ user }) => {
                 </Link>
                 <Link to="/admin/management" className="block px-4 py-2 hover:bg-gray-700 hover:text-white">
                   Management
+                </Link>
+                <Link to="/admin/volunteers" className="block px-4 py-2 hover:bg-gray-700 hover:text-white">
+                  Volunteers
                 </Link>
 
               </div>
