@@ -1,5 +1,5 @@
 // src/pages/onboarding/Step11.tsx
-import { Link, useNavigate } from 'react-router-dom';
+import {  useNavigate } from 'react-router-dom';
 import StudentWelcomeNav from '../StudentWelcomeNav';
 
 const TOTAL_STEPS = 12; // Update if you have more steps
@@ -69,10 +69,18 @@ const StepEleven = () => {
           <p className="mt-8 text-lg text-gray-700 font-medium mb-5">
 This tool mirrors industry workflows.
           </p>
-          <Link to='https://www.youtube.com/watch?v=B-s71n0dHUk'
-            className="text hover:underline text-lg font-medium inline-flex items-center gap-2">
-           Learn Visual Studio Code in 7min (Official Beginner Tutorial)
-          </Link>
+          <p className="mt-8 text-lg text-gray-700 font-medium mb-5">
+          Learn Visual Studio Code in 7min (Official Beginner Tutorial)
+          </p>
+            <iframe
+    height="315"
+    className="rounded-lg my-5 w-full"
+    src="https://www.youtube.com/embed/B-s71n0dHUk"
+    title=" Joining a Zoom Meeting"
+    frameBorder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowFullScreen
+  ></iframe>
         </section>
 
      

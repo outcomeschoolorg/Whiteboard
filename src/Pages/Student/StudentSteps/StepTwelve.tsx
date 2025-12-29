@@ -1,6 +1,6 @@
 
 import { useNavigate } from 'react-router-dom';
-// import githubLogo from '../../assets/github-logo.svg'; 
+
 import StudentWelcomeNav from '../StudentWelcomeNav';
 
 const TOTAL_STEPS = 12; 
@@ -89,17 +89,23 @@ const StepTwelve = () => {
         </section>
 
         {/* What is GitHub? */}
-        <section className="mb-12 ">
-          
-          <a
-            href="https://www.youtube.com/watch?v=pBy1zgt0XPc"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-indigo-600 hover:underline text-lg font-medium inline-flex items-center gap-2"
+        <p className="text-indigo-600 hover:underline text-lg font-medium inline-flex items-center gap-2"
           >
            What is GitHub?
                         <i className="fa-brands fa-github"></i>
-          </a>
+        </p>
+        <section className="mb-12 ">
+          <iframe
+    height="315"
+    className="rounded-lg my-5 w-full"
+    src="https://www.youtube.com/embed/pBy1zgt0XPc"
+    title=" Joining a Zoom Meeting"
+    frameBorder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowFullScreen
+  ></iframe>
+          
+
         </section>
 
         {/* Why This Matters */}
