@@ -133,7 +133,7 @@ const StepTwelve = () => {
             Back
           </button>
           <button
-            // onClick={() => navigate('/onboarding/step')} 
+            onClick={() => navigate('/student/end-step')} 
             className="px-12 py-4 color text-white font-bold text-xl rounded-lg shadow-lg transition "
           >
             Finish Onboarding
