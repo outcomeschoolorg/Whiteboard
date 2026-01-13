@@ -34,6 +34,7 @@ import StepEleven from './Pages/Student/StudentSteps/StepEleven'
 import StepTwelve from './Pages/Student/StudentSteps/StepTwelve'
 import AdminVolunteer from './Pages/Admin/AdminVolunteer'
 import EndStep from './Pages/Student/StudentSteps/EndStep'
+import AdminCareerQuiz from './Pages/Admin/AdminCareerQuiz'
 
 axios.interceptors.request.use((value: any) => {
   value.headers = {
