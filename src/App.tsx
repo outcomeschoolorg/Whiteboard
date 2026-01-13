@@ -35,6 +35,7 @@ import StepTwelve from './Pages/Student/StudentSteps/StepTwelve'
 import AdminVolunteer from './Pages/Admin/AdminVolunteer'
 import EndStep from './Pages/Student/StudentSteps/EndStep'
 import AdminCareerQuiz from './Pages/Admin/AdminCareerQuiz'
+import AdminContact from './Pages/Admin/AdminContact'
 
 axios.interceptors.request.use((value: any) => {
   value.headers = {
@@ -83,6 +84,7 @@ const App = () => {
           <Route path="admin-instructors" element={<AdminInstructors />} />
           <Route path="volunteers" element={<AdminVolunteer />} />
           <Route path="career-quiz" element={<AdminCareerQuiz />} />
+          <Route path="contact" element={<AdminContact />} />
         </Route>
 
 

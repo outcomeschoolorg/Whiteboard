@@ -88,6 +88,9 @@ const AdminNav: React.FC<AdminNavProps> = ({ user }) => {
                 <Link to="/admin/career-quiz" className="block px-4 py-2 hover:bg-gray-200">
                   Career Quiz
                 </Link>
+                <Link to="/admin/contact" className="block px-4 py-2 hover:bg-gray-200">
+                  Contact
+                </Link>
               </div>
             )}
           </div>
@@ -159,6 +162,9 @@ const AdminNav: React.FC<AdminNavProps> = ({ user }) => {
                 </Link>
                 <Link to="/admin/career-quiz" className="block px-4 py-2 hover:bg-gray-700 hover:text-white">
                   Career Quiz
+                </Link>
+                <Link to="/admin/contact" className="block px-4 py-2 hover:bg-gray-700 hover:text-white">
+                  Contact
                 </Link>
 
               </div>

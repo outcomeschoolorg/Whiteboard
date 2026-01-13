@@ -210,14 +210,14 @@ const AdminCareerQuiz = () => {
                           className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition inline-flex items-center gap-2"
                           title="View Details"
                         >
-                          <i className="fa-solid fa-eye"></i> View
+                          <i className="fa-solid fa-eye"></i> 
                         </button>
                         <button
                           onClick={() => deleteCareerQuiz(quiz._id)}
                           className="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition inline-flex items-center gap-2"
                           title="Delete"
                         >
-                          <i className="fa-solid fa-trash"></i> Delete
+                          <i className="fa-solid fa-trash"></i> 
                         </button>
                       </td>
                     </tr>
