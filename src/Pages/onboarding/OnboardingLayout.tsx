@@ -1,8 +1,11 @@
 // src/pages/onboarding/OnboardingLayout.tsx
-import React from 'react';
-import { Outlet, useLocation, useNavigate } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { useSelector } from 'react-redux';
+import { Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { steps } from '../Instructor/Steps/index';
 import NavBar from '../../Component/NavBar';
+import { canOpenStep, getProgress, markVisited, resumeStep } from '../../onboardingProgress';
+import { selectInstructor } from '../../selectors';
 
 const OnboardingLayout: React.FC = () => {
   const location = useLocation();
@@ -11,6 +14,14 @@ const OnboardingLayout: React.FC = () => {
   const currentId = location.pathname.split('/').pop()!;
   const currentIndex = steps.findIndex(s => s.id === currentId);
   const progress = Math.round(((currentIndex + 1) / steps.length) * 100);
+
+  const userId = useSelector(selectInstructor)._id;
+  const saved = getProgress('instructor', userId);
+  const allowed = canOpenStep(saved, currentIndex + 1);
+
+  useEffect(() => {
+    if (allowed) markVisited('instructor', userId, currentIndex + 1);
+  }, [allowed, userId, currentIndex]);
 
   const goNext = () => {
     if (currentIndex < steps.length - 1) {
@@ -21,10 +32,15 @@ const OnboardingLayout: React.FC = () => {
   const goBack = () => {
     if (currentIndex > 0) {
       navigate(`/onboarding/${steps[currentIndex - 1].id}`);
-    } else {
-      navigate('/onboarding');
     }
   };
+
+  if (!allowed) {
+    const next = saved.videoDone
+      ? `/onboarding/${steps[resumeStep(saved, steps.length) - 1].id}`
+      : '/instructor/welcome';
+    return <Navigate to={next} replace />;
+  }
 
   return (
     <>

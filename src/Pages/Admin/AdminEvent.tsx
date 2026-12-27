@@ -21,6 +21,9 @@ interface EventItem {
 const AdminEvent: React.FC = () => {
   const [title, setTitle] = useState<string>("");
   const [blog, setBlog] = useState<string>("");
+  const [location, setLocation] = useState<string>("");
+  const [date, setDate] = useState<string>("");
+  const [time, setTime] = useState<string>("");
   const [images, setImages] = useState<File[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
   const [message, setMessage] = useState<string>("");
@@ -56,6 +59,9 @@ const AdminEvent: React.FC = () => {
   const resetForm = () => {
     setTitle("");
     setBlog("");
+    setLocation("");
+    setDate("");
+    setTime("");
     setImages([]);
     setEditID("");
     setMessage("");
@@ -68,66 +74,38 @@ const AdminEvent: React.FC = () => {
     setLoading(true);
     setMessage("");
 
-    if (!title.trim() || !blog.trim()) {
-      setMessage("Title and description are required.");
+    if (!title.trim() || !blog.trim() || !location.trim() || !date || !time) {
+      setMessage("Title, description, location, date and time are required.");
       setLoading(false);
       return;
     }
 
-    const time = new Date().toLocaleTimeString("en-US", {
-      hour: "numeric",
-      minute: "2-digit",
-      hour12: true,
-    });
+    try {
+      const formData = new FormData();
+      formData.append("title", title);
+      formData.append("blog", blog);
+      formData.append("location", location.trim());
+      formData.append("time", moment(time, "HH:mm").format("h:mm A"));
+      formData.append("date", date);
 
-    if ("geolocation" in navigator) {
-      navigator.geolocation.getCurrentPosition(
-        async (position) => {
-          try {
-            const { latitude, longitude } = position.coords;
-            const res = await fetch(
-              `https://nominatim.openstreetmap.org/reverse?lat=${latitude}&lon=${longitude}&format=json`
-            );
-            const loc = await res.json();
-            const location = loc.display_name || "Unknown Location";
+      images.forEach((img) => formData.append("image", img));
 
-            const formData = new FormData();
-            formData.append("title", title);
-            formData.append("blog", blog);
-            formData.append("location", location);
-            formData.append("time", time);
-            formData.append("date", moment().format("YYYY-MM-DD"));
+      const response = editID
+        ? await axios.patch(`${BaseUrl}editEvent/${editID}`, formData)
+        : await axios.post(`${BaseUrl}addEvent`, formData);
 
-            images.forEach((img) => formData.append("image", img));
-
-            const url = editID
-              ? `${BaseUrl}editEvent/${editID}`
-              : `${BaseUrl}addEvent`;
-
-            const response = editID
-              ? await axios.patch(url, formData)
-              : await axios.post(url, formData);
-
-            if (response.data.status) {
-              resetForm();
-              setMessage(editID ? "Event updated!" : "Event created!");
-            }
-          } catch (err: any) {
-            setMessage("Failed to save event");
-            console.error(err);
-          } finally {
-            setLoading(false);
-            setTimeout(() => setMessage(""), 5000);
-          }
-        },
-        () => {
-          setMessage("Location access denied");
-          setLoading(false);
-        }
-      );
-    } else {
-      setMessage("Geolocation not supported");
+      if (response.data.status) {
+        resetForm();
+        setMessage(editID ? "Event updated successfully" : "Event created successfully");
+      } else {
+        setMessage(response.data.message || "Failed to save event");
+      }
+    } catch (err) {
+      setMessage("Failed to save event");
+      console.error(err);
+    } finally {
       setLoading(false);
+      setTimeout(() => setMessage(""), 5000);
     }
   };
 
@@ -177,6 +155,11 @@ const AdminEvent: React.FC = () => {
     if (ev) {
       setTitle(ev.title);
       setBlog(ev.blog);
+      setLocation(ev.location || "");
+      setDate(ev.date || "");
+      // Stored as e.g. "3:05 PM" (sometimes with a narrow no-break space)
+      const parsed = moment((ev.time || "").replace(/\s/g, " "), "h:mm A");
+      setTime(parsed.isValid() ? parsed.format("HH:mm") : "");
       setEditID(id);
       setImages([]);
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -238,6 +221,53 @@ const AdminEvent: React.FC = () => {
                   init={editorInit}
                   onEditorChange={setBlog}
                 />
+              </div>
+
+              <div>
+                <label htmlFor="event-location" className="text-xl font-semibold block mb-3">
+                  Location
+                </label>
+                <input
+                  id="event-location"
+                  type="text"
+                  value={location}
+                  onChange={(e) => setLocation(e.target.value)}
+                  placeholder="Venue, address or online link..."
+                  className="w-full p-4 rounded-lg text-black"
+                  required
+                  disabled={loading}
+                />
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label htmlFor="event-date" className="text-xl font-semibold block mb-3">
+                    Date
+                  </label>
+                  <input
+                    id="event-date"
+                    type="date"
+                    value={date}
+                    onChange={(e) => setDate(e.target.value)}
+                    className="w-full p-4 rounded-lg text-black"
+                    required
+                    disabled={loading}
+                  />
+                </div>
+                <div>
+                  <label htmlFor="event-time" className="text-xl font-semibold block mb-3">
+                    Time
+                  </label>
+                  <input
+                    id="event-time"
+                    type="time"
+                    value={time}
+                    onChange={(e) => setTime(e.target.value)}
+                    className="w-full p-4 rounded-lg text-black"
+                    required
+                    disabled={loading}
+                  />
+                </div>
               </div>
 
               <div>

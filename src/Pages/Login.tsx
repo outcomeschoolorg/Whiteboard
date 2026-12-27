@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import BaseUrl from '../BaseUrl';
+import { homeForRole, SUPPORT_EMAIL } from '../roles';
 import axios from 'axios';
 import logo from '../assets/logo.png'
 
@@ -41,53 +42,16 @@ const Login = () => {
 
       const res = response.data;
 
-  //     if (res.status) {
-  //       const role = res.data?.role;
-  //       console.log(role)
-
-  //       localStorage.setItem('token', res.token || '');
-
-  //       toast.success('Login successful!');
-
-  //       if (role === 'admin') {
-  //         navigate('/admin/admin-blog');
-  //       } else if (role === 'management') {
-  //         navigate('/management/management');
-  //       } else if (role === 'instructor') {
-  //         navigate('/instructor/home');
-  //       }
-  //       else if (role === 'student') {
-  //         navigate('/student/welcome');
-  //       }
-  //       else {
-  //   navigate('/');
-  // }
-  //     } 
-  
-  if (res.status) {
-  const role = res.data?.role;
-  console.log(role);
-
-  localStorage.setItem('token', res.token || '');
-
-  toast.success('Login successful!');
-
-  if (role === 'admin') {
-    navigate('/admin/admin-blog');
-  } else if (role === 'management') {
-    navigate('/management/management');
-  } else if (role === 'instructor') {
-    navigate('/instructor/home');  // ← Fixed here
-  } else if (role === 'student') {
-    navigate('/student/welcome');
-  } else {
-    // Optional fallback
-    navigate('/');
-  }
-}
-  
-  else {
-        toast.error(res.message || 'Invalid credentials');
+      if (res.status && res.token) {
+        localStorage.setItem('token', res.token);
+        toast.success('Login successful!');
+        navigate(homeForRole(res.data?.role));
+      } else {
+        toast.error(
+          res.status
+            ? 'Login failed: the server did not return a token'
+            : res.message || 'Invalid credentials'
+        );
         setPassword('');
       }
     } catch (err: any) {
@@ -159,8 +123,8 @@ const Login = () => {
 
           {/* Footer Links */}
           <div className="mt-6 text-center text-sm text-gray-600">
-            <a href="#" className="text-[#5126BF] hover:underline">
-              Forgot password?
+            <a href={`mailto:${SUPPORT_EMAIL}?subject=Password%20reset`} className="text-[#5126BF] hover:underline">
+              Forgot password? Email us
             </a>
             <span className="mx-2">•</span>
             <Link to="/register" className="text-[#5126BF] hover:underline">

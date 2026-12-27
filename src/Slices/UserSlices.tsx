@@ -1,5 +1,5 @@
 // import { createSlice } from '@reduxjs/toolkit';
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
 const loginSlice = createSlice({
     initialState: {
@@ -7,7 +7,7 @@ const loginSlice = createSlice({
     },
     name: "login",
     reducers: {
-        setuser:(state:any ,actions:any)=>{
+        setuser:(state:any ,actions:PayloadAction<any>)=>{
             state.loginUser = actions.payload
         }
     }

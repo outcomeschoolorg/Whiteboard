@@ -10,6 +10,9 @@ import Signup from './Pages/Signup'
 import AdminBlog from './Pages/Admin/AdminBlog'
 import AdminEvent from './Pages/Admin/AdminEvent'
 import AdminGuard from './Guard/AdminGuard'
+import AdminOnly from './Guard/AdminOnly'
+import StudentStepGuard from './Guard/StudentStepGuard'
+import StudentProfile from './Pages/Student/StudentProfile'
 import AdminManagement from './Pages/Admin/AdminManagement'
 import AdminStudents from './Pages/Admin/AdminStudents'
 import AdminInstructors from './Pages/Admin/AdminInstructors'
@@ -79,7 +82,9 @@ const App = () => {
         <Route path="/admin" element={<AdminGuard />}>
           <Route path="admin-blog" element={<AdminBlog />} />
           <Route path="admin-event" element={<AdminEvent />} />
-          <Route path="management" element={<AdminManagement />} />
+          <Route element={<AdminOnly />}>
+            <Route path="management" element={<AdminManagement />} />
+          </Route>
           <Route path="admin-students" element={<AdminStudents />} />
           <Route path="admin-instructors" element={<AdminInstructors />} />
           <Route path="volunteers" element={<AdminVolunteer />} />
@@ -94,8 +99,10 @@ const App = () => {
         <Route path="welcome" element={<StudentsWelcome />} />
         <Route path="home" element={<StudentHome />} />
         <Route path="video" element={<StudentVideo />} />
+        <Route path="profile" element={<StudentProfile />} />
 
 
+        <Route element={<StudentStepGuard />}>
         <Route path="step-one" element={<StepOne />} />
         <Route path="step-two" element={<StepTwo />} />
         <Route path="step-three" element={<StepThree />} />
@@ -110,6 +117,7 @@ const App = () => {
         <Route path="step-twelve" element={<StepTwelve />} />
 
         <Route path="end-step" element={<EndStep />} />
+        </Route>
         </Route>
 
 
