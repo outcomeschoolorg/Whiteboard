@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { FaBars, FaTimes } from "react-icons/fa";
 import { Link, useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
 import logo from "../../assets/logo.png";
+import { selectAdmin } from "../../selectors";
 
 // Import MouseEvent as a TYPE ONLY
 import type { MouseEvent } from "react";
@@ -17,6 +19,7 @@ interface AdminNavProps {
 
 const AdminNav: React.FC<AdminNavProps> = ({ user }) => {
   const navigate = useNavigate();
+  const isAdmin = useSelector(selectAdmin).role === "admin";
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [dropdown, setDropdown] = useState(null);
 
@@ -79,9 +82,11 @@ const AdminNav: React.FC<AdminNavProps> = ({ user }) => {
                 <Link to="/admin/admin-instructors" className="block px-4 py-2 hover:bg-gray-200">
                   Instructors
                 </Link>
-                <Link to="/admin/management" className="block px-4 py-2 hover:bg-gray-200">
-                  Management
-                </Link>
+                {isAdmin && (
+                  <Link to="/admin/management" className="block px-4 py-2 hover:bg-gray-200">
+                    Management
+                  </Link>
+                )}
                 <Link to="/admin/volunteers" className="block px-4 py-2 hover:bg-gray-200">
                   Volunteers
                 </Link>
@@ -154,9 +159,11 @@ const AdminNav: React.FC<AdminNavProps> = ({ user }) => {
                 <Link to="/admin/admin-instructors" className="block px-4 py-2 hover:bg-gray-700 hover:text-white">
                   Instructor
                 </Link>
-                <Link to="/admin/management" className="block px-4 py-2 hover:bg-gray-700 hover:text-white">
-                  Management
-                </Link>
+                {isAdmin && (
+                  <Link to="/admin/management" className="block px-4 py-2 hover:bg-gray-700 hover:text-white">
+                    Management
+                  </Link>
+                )}
                 <Link to="/admin/volunteers" className="block px-4 py-2 hover:bg-gray-700 hover:text-white">
                   Volunteers
                 </Link>

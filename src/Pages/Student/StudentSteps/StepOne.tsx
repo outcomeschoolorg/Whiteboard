@@ -79,7 +79,7 @@ const StepOne = () => {
           <ul className="list-disc list-inside text-lg text-gray-800 space-y-3 ml-6">
             <li>Read each section carefully</li>
             <li>Mark each step as completed before moving forward</li>
-            <li>Your progress is automatically tracked</li>
+            <li>Your progress is saved automatically on this device</li>
           </ul>
           <p className="mt-6 text-lg text-gray-700 text-center font-medium">
             This ensures that every student begins with clarity, alignment, and confidence.

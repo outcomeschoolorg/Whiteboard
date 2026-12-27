@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { SUPPORT_EMAIL } from "../../../roles";
 
 export const stepSixteen = {
     id: 'support',
@@ -14,21 +14,21 @@ export const stepSixteen = {
               <ul className="space-y-3 text-gray-700">
                 <li className="flex items-center  p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition">
                   <span>Technical issues -</span>
-                  <Link to="/help" className="text-[#5126BF] ml-5 font-medium hover:underline">
+                  <a href={`mailto:${SUPPORT_EMAIL}?subject=Help%20Desk`} className="text-[#5126BF] ml-5 font-medium hover:underline">
                     Help Desk
-                  </Link>
+                  </a>
                 </li>
                 <li className="flex items-center  p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition">
                   <span>Policies -</span>
-                  <Link to="/team" className="text-[#5126BF] ml-5  font-medium hover:underline">
+                  <a href={`mailto:${SUPPORT_EMAIL}?subject=Student%20Success%20Team`} className="text-[#5126BF] ml-5 font-medium hover:underline">
                     Student Success Team
-                  </Link>
+                  </a>
                 </li>
                 <li className="flex items-center  p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition">
                   <span>Well being - </span>
-                  <Link to="/support" className="text-[#5126BF] ml-5  font-medium hover:underline">
+                  <a href={`mailto:${SUPPORT_EMAIL}?subject=Community%20Support`} className="text-[#5126BF] ml-5 font-medium hover:underline">
                     Community Support
-                  </Link>
+                  </a>
                 </li>
               </ul>
             </div>

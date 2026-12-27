@@ -1,12 +1,17 @@
 import { Link } from 'react-router-dom';
-import { useState } from 'react'; // ← Add this
+import { useState } from 'react';
+import { useSelector } from 'react-redux';
+import { getProgress, markVideoDone } from '../../onboardingProgress';
+import { selectStudent } from '../../selectors';
 import instructor from '../../assets/videos/student.mp4';
 import StudentWelcomeNav from './StudentWelcomeNav';
 
 const StudentVideo = () => {
-  const [hasWatched, setHasWatched] = useState(false);
+  const userId = useSelector(selectStudent)._id;
+  const [hasWatched, setHasWatched] = useState(() => getProgress('student', userId).videoDone);
 
   const handleVideoEnd = () => {
+    markVideoDone('student', userId);
     setHasWatched(true);
   };
 

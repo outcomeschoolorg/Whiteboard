@@ -1,7 +1,7 @@
 import {  useState } from "react";
 import { FaBars, FaTimes } from "react-icons/fa";
 import logo from '../../assets/logoo.svg';
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 const StudentWelcomeNav: React.FC = () => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
@@ -43,10 +43,9 @@ const StudentWelcomeNav: React.FC = () => {
       {isOpen && (
         <div className="md:hidden shadow-md">
           
-         <p> <Link to="/login" className="bg-[#5126BF] cursor-pointer rounded-[5px] px-[13px] py-[10px] text-[14px] text-center font-semibold text-white block  py-3 ml-5 w-20">
+          <p onClick={LogOut} className="bg-[#5126BF] cursor-pointer rounded-[5px] px-[13px] text-[14px] text-center font-semibold text-white block py-3 ml-5 w-20">
             LogOut
-          </Link>
-</p>
+          </p>
         </div>
       )}
     </nav>

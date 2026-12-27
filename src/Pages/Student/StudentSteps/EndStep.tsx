@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { SUPPORT_EMAIL } from "../../../roles";
 import StudentWelcomeNav from "../StudentWelcomeNav";
 
 const EndStep = () => {
@@ -36,9 +36,9 @@ const EndStep = () => {
                         <p className="text-indigo-800 font-medium">
                             Questions? We are here to help you. <br /> <br />
                             Contact :
-                            <Link to="mailto: info@outcomeschool.org " className="ml-3 text-decoration-none  text-[18px] cursor-pointer mb-2">
-                                info@outcomeschool.org
-                            </Link>
+                            <a href={`mailto:${SUPPORT_EMAIL}`} className="ml-3 text-decoration-none  text-[18px] cursor-pointer mb-2">
+                                {SUPPORT_EMAIL}
+                            </a>
                         </p>
                     </div>
 
