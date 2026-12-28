@@ -2,6 +2,7 @@ import { useEffect, useState, type ChangeEvent } from "react";
 import AdminNav from "./AdminNav";
 import axios from "axios";
 import BaseUrl from "../../BaseUrl";
+import { matches } from "../../safeContent";
 import { toast } from "react-toastify";
 
 const ITEMS_PER_PAGE = 10;
@@ -88,8 +89,8 @@ const AdminInstructors = () => {
 
   const filtered = data.filter(
     (item) =>
-      item.fullName.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      item.email.toLowerCase().includes(searchTerm.toLowerCase())
+      matches(item.fullName, searchTerm) ||
+      matches(item.email, searchTerm)
   );
 
   const totalPages = Math.ceil(filtered.length / ITEMS_PER_PAGE);

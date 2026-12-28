@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent, type ChangeEvent } from "react";
 import AdminNav from "./AdminNav";
 import BaseUrl from "../../BaseUrl";
+import { matches } from "../../safeContent";
 import axios from "axios";
 import { toast } from "react-toastify";
 
@@ -135,10 +136,9 @@ const AdminManagement = () => {
                 `${BaseUrl}getManagement`
             );
             setData(res.data.data || []);
-            console.log(res.data.data);
         } catch (err : any) {
             console.error("Fetch error:", err);
-            toast.error(err.data.message);
+            toast.error(err.response?.data?.message || "Failed to load users");
         }
     };
 
@@ -166,9 +166,9 @@ const AdminManagement = () => {
 
     const filtered = data.filter(
         (item) =>
-            item.fullName.toLowerCase().includes(searchTerm.toLowerCase()) ||
-            item.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
-            item.position.toLowerCase().includes(searchTerm.toLowerCase())
+            matches(item.fullName, searchTerm) ||
+            matches(item.email, searchTerm) ||
+            matches(item.position, searchTerm)
     );
 
     const totalPages = Math.ceil(filtered.length / ITEMS_PER_PAGE);

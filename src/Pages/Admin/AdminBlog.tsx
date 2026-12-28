@@ -11,6 +11,7 @@ import { Editor } from "@tinymce/tinymce-react";
 import axios from "axios";
 import moment from "moment";
 import BaseUrl from "../../BaseUrl";
+import { cleanHtml, matches } from "../../safeContent";
 import AdminNav from "./AdminNav";
 // import BaseUrl from "../BaseUrl";
 // 
@@ -97,7 +98,7 @@ const AdminBlog: React.FC = () => {
 
       if (res.data.status) {
         resetForm();
-        setMessage(editID ? "Blog updated!" : "Blog created!");
+        setMessage(editID ? "Blog updated successfully" : "Blog created successfully");
       }
     } catch (err: any) {
       setMessage(err.response?.data?.message || "Save failed");
@@ -145,8 +146,8 @@ const AdminBlog: React.FC = () => {
 
   const filtered = data.filter(
     (b) =>
-      b.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      b.blog.toLowerCase().includes(searchTerm.toLowerCase())
+      matches(b.title, searchTerm) ||
+      matches(b.blog, searchTerm)
   );
 
   const totalPages = Math.ceil(filtered.length / ITEMS_PER_PAGE);
@@ -223,7 +224,13 @@ const AdminBlog: React.FC = () => {
                       "body { font-family: system-ui; font-size: 16px; direction: ltr; text-align: left; }",
                     directionality: "ltr",
                     branding: false,
-                    images_upload_url: `${BaseUrl}uploadImage`,
+                    // Pasted and dropped images: the API needs the login token
+                    images_upload_handler: async (blobInfo: { blob: () => Blob; filename: () => string }) => {
+                      const fd = new FormData();
+                      fd.append("image", blobInfo.blob(), blobInfo.filename());
+                      const res = await axios.post(`${BaseUrl}uploadImage`, fd);
+                      return res.data.url;
+                    },
                     automatic_uploads: true,
                     file_picker_types: "image",
                     // Fixed: proper typing for callback
@@ -327,7 +334,7 @@ const AdminBlog: React.FC = () => {
                     <h3 className="text-2xl font-bold mb-3">{post.title}</h3>
                     <div
                       className="prose prose-sm text-gray-600 mb-4 line-clamp-4"
-                      dangerouslySetInnerHTML={{ __html: post.blog }}
+                      dangerouslySetInnerHTML={cleanHtml(post.blog)}
                     />
                     <div className="text-sm text-gray-500 mb-4">
                       {post.date} • {post.time} • {post.location}

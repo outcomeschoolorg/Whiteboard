@@ -2,6 +2,7 @@ import { Route, Routes } from 'react-router'
 import { BrowserRouter as Router } from 'react-router-dom'
 import Home from './Pages/Home'
 import axios from 'axios'
+import BaseUrl from './BaseUrl'
 // import OnboardingHub from './Pages/onboarding/OnboardingHub'
 import OnboardingLayout from './Pages/onboarding/OnboardingLayout'
 import { steps } from './Pages/Instructor/Steps'
@@ -40,11 +41,13 @@ import EndStep from './Pages/Student/StudentSteps/EndStep'
 import AdminCareerQuiz from './Pages/Admin/AdminCareerQuiz'
 import AdminContact from './Pages/Admin/AdminContact'
 
-axios.interceptors.request.use((value: any) => {
-  value.headers = {
-    "Authorization": localStorage.token
-  };
-  return value;
+// The login token only ever goes to our own API
+axios.interceptors.request.use((config) => {
+  const token = localStorage.getItem('token');
+  if (token && config.url?.startsWith(BaseUrl)) {
+    config.headers.set('Authorization', token);
+  }
+  return config;
 })
 
 const App = () => {
