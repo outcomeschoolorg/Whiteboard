@@ -8,7 +8,6 @@ import logo from '../assets/logo.png'
 interface SignupResponse {
   status: boolean;
   message?: string;
-  token?: string;
   user?: any;
 }
 
@@ -43,6 +42,11 @@ const Signup = () => {
       return;
     }
 
+    if (formData.password.length < 8) {
+      toast.error('Password must be at least 8 characters');
+      return;
+    }
+
     setLoading(true);
 
     try {
@@ -62,7 +66,6 @@ const Signup = () => {
 
       if (data.status) {
         toast.success('Account created successfully! Welcome!');
-        localStorage.setItem('token', data.token || '');
        window.location.href = '/login';
       } else {
         throw new Error(data.message || 'Signup failed');

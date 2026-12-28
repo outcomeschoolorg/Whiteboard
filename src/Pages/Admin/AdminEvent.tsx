@@ -4,6 +4,7 @@ import axios from "axios";
 import moment from "moment";
 import { Editor } from "@tinymce/tinymce-react";
 import BaseUrl from "../../BaseUrl";
+import { cleanHtml, matches } from "../../safeContent";
 import AdminNav from "./AdminNav";
 
 const ITEMS_PER_PAGE = 10;
@@ -126,8 +127,8 @@ const AdminEvent: React.FC = () => {
 
   const filtered = data.filter(
     (item) =>
-      item.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      item.date.includes(searchTerm)
+      matches(item.title, searchTerm) ||
+      matches(item.date, searchTerm)
   );
 
   const paginated = filtered.slice(
@@ -355,7 +356,7 @@ const AdminEvent: React.FC = () => {
 
                     <div
                       className="prose prose-sm text-gray-700 mb-4 line-clamp-4"
-                      dangerouslySetInnerHTML={{ __html: event.blog }}
+                      dangerouslySetInnerHTML={cleanHtml(event.blog)}
                     />
 
                     <div className="text-sm text-gray-600">

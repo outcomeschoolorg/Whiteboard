@@ -2,6 +2,7 @@ import { useEffect, useState, type ChangeEvent } from "react";
 import AdminNav from "./AdminNav";
 import axios from "axios";
 import BaseUrl from "../../BaseUrl";
+import { matches, safeLink } from "../../safeContent";
 import { toast } from "react-toastify";
 
 const ITEMS_PER_PAGE = 10;
@@ -51,7 +52,6 @@ const AdminVolunteer = () => {
         BaseUrl + 'getAllVolunteers'
       );
       if (res.data.status) {
-        console.log(res.data.data);
         setData(res.data.data || []);
       }
     } catch (err: any) {
@@ -100,8 +100,8 @@ const AdminVolunteer = () => {
 
   const filtered = data.filter(
     (item) =>
-      item.fullName.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      item.email.toLowerCase().includes(searchTerm.toLowerCase())
+      matches(item.fullName, searchTerm) ||
+      matches(item.email, searchTerm)
   );
 
   const totalPages = Math.ceil(filtered.length / ITEMS_PER_PAGE);
@@ -227,18 +227,18 @@ const AdminVolunteer = () => {
                   />
                   <DetailRow
                     label="Languages"
-                    value={selectedVolunteer.languages.join(", ") || "None"}
+                    value={selectedVolunteer.languages?.join(", ") || "None"}
                   />
                   <DetailRow
                     label="Areas of Expertise"
-                    value={selectedVolunteer.expertise.join(", ") || "None"}
+                    value={selectedVolunteer.expertise?.join(", ") || "None"}
                   />
                   <DetailRow
                     label="Portfolio / LinkedIn"
                     value={
-                      selectedVolunteer.portfolio ? (
+                      safeLink(selectedVolunteer.portfolio) ? (
                         <a
-                          href={selectedVolunteer.portfolio}
+                          href={safeLink(selectedVolunteer.portfolio)}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-blue-600 hover:underline"
@@ -246,7 +246,7 @@ const AdminVolunteer = () => {
                           View Link
                         </a>
                       ) : (
-                        "Not provided"
+                        selectedVolunteer.portfolio || "Not provided"
                       )
                     }
                   />
